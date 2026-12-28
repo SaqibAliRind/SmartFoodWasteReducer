@@ -27,6 +27,9 @@
     <VBox styleClass="card" spacing="10" VBox.vgrow="ALWAYS">
         <Label text="Donation Records" styleClass="section-heading"/>
         <TableView fx:id="donationTable" VBox.vgrow="ALWAYS" prefHeight="440">
+            <columnResizePolicy>
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+            </columnResizePolicy>
             <columns>
                 <TableColumn fx:id="colDonationId" text="Donation ID" prefWidth="105"/>
                 <TableColumn fx:id="colFoodName" text="Food Name" prefWidth="160"/>

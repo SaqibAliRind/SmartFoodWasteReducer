@@ -37,6 +37,9 @@
         </HBox>
 
         <TableView fx:id="foodTable" VBox.vgrow="ALWAYS" prefHeight="460">
+            <columnResizePolicy>
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+            </columnResizePolicy>
             <columns>
                 <TableColumn fx:id="colId" text="Food ID" prefWidth="110"/>
                 <TableColumn fx:id="colName" text="Food Name" prefWidth="210"/>

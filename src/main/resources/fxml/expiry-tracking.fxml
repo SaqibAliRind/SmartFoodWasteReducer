@@ -58,6 +58,9 @@
     <VBox styleClass="card" spacing="10" VBox.vgrow="ALWAYS">
         <Label text="Expiry &amp; Stock Status" styleClass="section-heading"/>
         <TableView fx:id="expiryTable" VBox.vgrow="ALWAYS" prefHeight="400">
+            <columnResizePolicy>
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+            </columnResizePolicy>
             <columns>
                 <TableColumn fx:id="colName" text="Food Name" prefWidth="190"/>
                 <TableColumn fx:id="colCategory" text="Category" prefWidth="130"/>

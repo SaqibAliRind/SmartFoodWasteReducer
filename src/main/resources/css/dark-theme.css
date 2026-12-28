@@ -16,8 +16,8 @@
     -fx-text-fill: #E6F2EC;
 }
 
-.page-subtitle, .stat-card-title, .form-label {
-    -fx-text-fill: #9BB8A8;
+.page-subtitle, .stat-card-title, .form-label, .tip-desc {
+    -fx-text-fill: #A7C4B5;
 }
 
 .content-scroll, .content-area {
@@ -32,16 +32,66 @@
 
 .impact-card {
     -fx-background-color: #163326;
-    -fx-border-color: #23573E;
+    -fx-border-color: #255A40;
+}
+
+.impact-title, .impact-value {
+    -fx-text-fill: #E6F2EC;
+}
+
+.impact-desc {
+    -fx-text-fill: #B5D4C4;
+}
+
+.impact-pct {
+    -fx-text-fill: #6EE7A8;
+}
+
+.user-pill-box {
+    -fx-background-color: #1D3328;
 }
 
 .user-chip {
     -fx-text-fill: #E6F2EC;
 }
 
+.role-badge-admin {
+    -fx-background-color: #237D50;
+    -fx-text-fill: #FFFFFF;
+}
+
+.role-badge-user {
+    -fx-background-color: #254435;
+    -fx-text-fill: #A7F3D0;
+}
+
 .clock-label {
     -fx-background-color: #1D3B2C;
     -fx-text-fill: #8CE0B3;
+}
+
+.btn-secondary {
+    -fx-background-color: #1F3D2F;
+    -fx-text-fill: #E6F2EC;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: #29503E;
+}
+
+.btn-outline {
+    -fx-text-fill: #8CE0B3;
+    -fx-border-color: #347556;
+}
+
+.btn-outline:hover {
+    -fx-background-color: #1D3B2C;
+}
+
+.alert-banner-amber {
+    -fx-background-color: #332611;
+    -fx-border-color: #855A16;
+    -fx-text-fill: #FCD34D;
 }
 
 .form-field, .combo-box, .date-picker > .text-field {
@@ -77,8 +127,13 @@
     -fx-text-fill: #E6F2EC;
 }
 
-.chart-title, .axis-label, .chart-legend-item {
+.chart-title, .axis-label, .chart-legend-item, .chart-pie-label {
     -fx-text-fill: #E6F2EC;
+    -fx-fill: #E6F2EC;
+}
+
+.chart-legend {
+    -fx-background-color: transparent;
 }
 
 .chart-plot-background {
