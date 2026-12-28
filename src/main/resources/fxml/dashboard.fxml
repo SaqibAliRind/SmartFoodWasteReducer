@@ -14,54 +14,60 @@
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.smartfoodwaste.ui.controller.DashboardController">
 
-    <!-- Left Sidebar -->
+    <!-- Left Sidebar with ScrollPane so all items remain accessible on smaller screens -->
     <left>
-        <VBox styleClass="sidebar" spacing="4">
-            <VBox spacing="2" style="-fx-padding: 4 8 16 8;">
+        <VBox styleClass="sidebar" spacing="6">
+            <VBox spacing="2" style="-fx-padding: 4 8 10 8;">
                 <Label text="🌿 SMART FOOD" styleClass="sidebar-brand-title"/>
                 <Label text="WASTE REDUCER" styleClass="sidebar-brand-title"/>
-                <Label text="Sustainability Platform" styleClass="sidebar-brand-sub"/>
+                <Label text="Food Inventory &amp; Waste Control" styleClass="sidebar-brand-sub"/>
             </VBox>
 
-            <Label text="OVERVIEW" styleClass="sidebar-section-label"/>
-            <Button fx:id="navDashboard" text="🏠  Dashboard" onAction="#openDashboardHome" styleClass="sidebar-nav-btn"/>
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED"
+                        VBox.vgrow="ALWAYS"
+                        style="-fx-background-color: transparent; -fx-background: transparent; -fx-border-color: transparent;">
+                <content>
+                    <VBox spacing="4" style="-fx-background-color: transparent;">
+                        <Label text="OVERVIEW" styleClass="sidebar-section-label"/>
+                        <Button fx:id="navDashboard" text="🏠  Dashboard" onAction="#openDashboardHome" styleClass="sidebar-nav-btn"/>
 
-            <Label text="FOOD MANAGEMENT" styleClass="sidebar-section-label"/>
-            <Button fx:id="navInventory" text="📦  Food Inventory" onAction="#openInventory" styleClass="sidebar-nav-btn"/>
-            <Button fx:id="navAddFood" text="➕  Add Food" onAction="#openAddFood" styleClass="sidebar-nav-btn"/>
-            <Button fx:id="navExpiry" text="⏰  Expiry Tracking" onAction="#openExpiry" styleClass="sidebar-nav-btn"/>
-            <Button fx:id="navSuggestions" text="💡  Smart Suggestions" onAction="#openSuggestions" styleClass="sidebar-nav-btn"/>
+                        <Label text="FOOD MANAGEMENT" styleClass="sidebar-section-label"/>
+                        <Button fx:id="navInventory" text="📦  Food Inventory" onAction="#openInventory" styleClass="sidebar-nav-btn"/>
+                        <Button fx:id="navAddFood" text="➕  Add Food" onAction="#openAddFood" styleClass="sidebar-nav-btn"/>
+                        <Button fx:id="navExpiry" text="⏰  Expiry Tracking" onAction="#openExpiry" styleClass="sidebar-nav-btn"/>
+                        <Button fx:id="navSuggestions" text="💡  Food Suggestions" onAction="#openSuggestions" styleClass="sidebar-nav-btn"/>
 
-            <Label text="INSIGHTS &amp; REPORTS" styleClass="sidebar-section-label"/>
-            <Button fx:id="navAnalytics" text="📊  Food Analytics" onAction="#openAnalytics" styleClass="sidebar-nav-btn"/>
-            <Button fx:id="navReports" text="📄  PDF Reports" onAction="#handleGeneratePdf" styleClass="sidebar-nav-btn"/>
+                        <Label text="REPORTS &amp; CHARTS" styleClass="sidebar-section-label"/>
+                        <Button fx:id="navAnalytics" text="📊  Food Analytics" onAction="#openAnalytics" styleClass="sidebar-nav-btn"/>
+                        <Button fx:id="navReports" text="📄  PDF Reports" onAction="#handleGeneratePdf" styleClass="sidebar-nav-btn"/>
 
-            <Label text="DONATIONS &amp; RECIPES" styleClass="sidebar-section-label"/>
-            <Button fx:id="navDonate" text="🤝  Food Donation" onAction="#openDonation" styleClass="sidebar-nav-btn"/>
-            <Button fx:id="navDonationHistory" text="📜  Donation History" onAction="#openDonationHistory" styleClass="sidebar-nav-btn"/>
-            <Button fx:id="navRecipes" text="🍳  Recipe Suggestions" onAction="#openRecipes" styleClass="sidebar-nav-btn"/>
+                        <Label text="DONATIONS &amp; RECIPES" styleClass="sidebar-section-label"/>
+                        <Button fx:id="navDonate" text="🤝  Food Donation" onAction="#openDonation" styleClass="sidebar-nav-btn"/>
+                        <Button fx:id="navDonationHistory" text="📜  Donation History" onAction="#openDonationHistory" styleClass="sidebar-nav-btn"/>
+                        <Button fx:id="navRecipes" text="🍳  Recipe Suggestions" onAction="#openRecipes" styleClass="sidebar-nav-btn"/>
 
-            <Label text="ACCOUNT" styleClass="sidebar-section-label"/>
-            <Button fx:id="navProfile" text="👤  My Profile" onAction="#openProfile" styleClass="sidebar-nav-btn"/>
+                        <Label text="ACCOUNT" styleClass="sidebar-section-label"/>
+                        <Button fx:id="navProfile" text="👤  My Profile" onAction="#openProfile" styleClass="sidebar-nav-btn"/>
+                    </VBox>
+                </content>
+            </ScrollPane>
 
-            <Region VBox.vgrow="ALWAYS"/>
-
-            <VBox spacing="4" style="-fx-padding: 12 8 4 8; -fx-border-color: rgba(255,255,255,0.12); -fx-border-width: 1 0 0 0;">
+            <VBox spacing="2" style="-fx-padding: 10 8 2 8; -fx-border-color: rgba(255,255,255,0.12); -fx-border-width: 1 0 0 0;">
                 <Label text="Reduce Food Waste" style="-fx-text-fill: #A7D7BE; -fx-font-size: 11px; -fx-font-weight: bold;"/>
                 <Label text="Save Food | Save Life" style="-fx-text-fill: #84BFA0; -fx-font-size: 10px;"/>
             </VBox>
         </VBox>
     </left>
 
-    <!-- Main Area: Top Header + Dynamic Content -->
+    <!-- Main Area: Top Header + Scrollable Dynamic Content -->
     <center>
         <BorderPane>
             <top>
-                <HBox styleClass="top-header" alignment="CENTER_LEFT" spacing="16">
+                <HBox styleClass="top-header" alignment="CENTER_LEFT" spacing="14">
                     <VBox spacing="2">
                         <Label fx:id="headerTitleLabel" text="Dashboard Overview" styleClass="page-title"/>
                         <Label fx:id="headerSubtitleLabel"
-                               text="Monitor inventory, track expiry dates, and minimize food waste."
+                               text="Monitor food inventory, track expiry dates, and reduce waste."
                                styleClass="page-subtitle"/>
                     </VBox>
 
@@ -81,11 +87,13 @@
             </top>
 
             <center>
-                <ScrollPane fitToWidth="true" fitToHeight="true" styleClass="content-scroll">
+                <ScrollPane fx:id="mainScrollPane" fitToWidth="true" fitToHeight="false"
+                            hbarPolicy="NEVER" vbarPolicy="AS_NEEDED"
+                            styleClass="content-scroll">
                     <content>
                         <StackPane fx:id="contentContainer" styleClass="content-area">
                             <padding>
-                                <Insets top="20" right="24" bottom="24" left="24"/>
+                                <Insets top="20" right="24" bottom="28" left="24"/>
                             </padding>
                         </StackPane>
                     </content>

@@ -13,8 +13,8 @@
 
     <HBox styleClass="card" alignment="CENTER_LEFT" spacing="12">
         <VBox spacing="2">
-            <Label text="Smart Food Recommendations" styleClass="section-heading"/>
-            <Label text="Prioritized guidance based on expiry dates, food status, and meal ideas."
+            <Label text="Food Suggestions" styleClass="section-heading"/>
+            <Label text="Use-soon reminders and meal ideas based on your food inventory."
                    styleClass="page-subtitle"/>
         </VBox>
         <Region HBox.hgrow="ALWAYS"/>

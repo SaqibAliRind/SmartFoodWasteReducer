@@ -17,10 +17,17 @@ import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.VBox;
 
 import java.util.Optional;
 
 public class LoginController {
+
+    @FXML
+    private VBox heroPanel;
+
+    @FXML
+    private VBox loginCard;
 
     @FXML
     private TextField usernameField;
@@ -43,7 +50,7 @@ public class LoginController {
     @FXML
     public void initialize() {
         visiblePasswordField.textProperty().bindBidirectional(passwordField.textProperty());
-        AnimationHelper.playEntrance(loginButton.getParent());
+        AnimationHelper.playLoginEntrance(heroPanel, loginCard);
     }
 
     @FXML

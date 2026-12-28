@@ -16,6 +16,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.StackPane;
 import javafx.util.Duration;
 
@@ -35,6 +36,7 @@ public class DashboardController {
     @FXML private Label usernameLabel;
     @FXML private Label roleBadgeLabel;
     @FXML private Button themeToggleButton;
+    @FXML private ScrollPane mainScrollPane;
     @FXML private StackPane contentContainer;
 
     @FXML private Button navDashboard;
@@ -131,7 +133,7 @@ public class DashboardController {
     public void openDashboardHome() {
         loadPage("/fxml/dashboard-home.fxml",
                 "Dashboard Overview",
-                "Monitor inventory, track expiry dates, and minimize food waste.",
+                "Monitor food inventory, track expiry dates, and reduce waste.",
                 navDashboard,
                 controller -> {
                     if (controller instanceof DashboardHomeController homeController) {
@@ -174,8 +176,8 @@ public class DashboardController {
     @FXML
     public void openSuggestions() {
         loadPage("/fxml/smart-suggestions.fxml",
-                "Smart Food Suggestions",
-                "Actionable recommendations based on food status and expiry dates.",
+                "Food Suggestions",
+                "Use-soon reminders and meal ideas based on your food inventory.",
                 navSuggestions,
                 null);
     }
@@ -183,8 +185,8 @@ public class DashboardController {
     @FXML
     public void openAnalytics() {
         loadPage("/fxml/food-analytics.fxml",
-                "Food Waste Analytics",
-                "Visual insights into food distribution, utilization, and categories.",
+                "Food Analytics",
+                "Charts for food status, usage, and categories.",
                 navAnalytics,
                 null);
     }
@@ -213,7 +215,7 @@ public class DashboardController {
     public void openDonation() {
         loadPage("/fxml/donation-form.fxml",
                 "Food Donation",
-                "Record surplus food donations to support the community.",
+                "Record surplus food donations for people in need.",
                 navDonate,
                 null);
     }
@@ -273,6 +275,9 @@ public class DashboardController {
                 controllerInitializer.accept(loader.getController());
             }
             contentContainer.getChildren().setAll(view);
+            if (mainScrollPane != null) {
+                mainScrollPane.setVvalue(0);
+            }
             AnimationHelper.playEntrance(view);
             headerTitleLabel.setText(title);
             headerSubtitleLabel.setText(subtitle);

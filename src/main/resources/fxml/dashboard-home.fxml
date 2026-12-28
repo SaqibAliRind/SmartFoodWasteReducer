@@ -22,7 +22,7 @@
 
     <!-- Top Action Bar -->
     <HBox alignment="CENTER_LEFT" spacing="10">
-        <Label text="Live Inventory &amp; Sustainability Metrics" styleClass="section-heading"/>
+        <Label text="Food Inventory Overview" styleClass="section-heading"/>
         <Region HBox.hgrow="ALWAYS"/>
         <Button fx:id="quickAddButton" text="+ Add Food" onAction="#handleQuickAdd" styleClass="btn-primary"/>
         <Button text="View Inventory" onAction="#handleQuickView" styleClass="btn-secondary"/>
@@ -96,10 +96,10 @@
             <Label text="Total quantity of food successfully marked as Used." styleClass="impact-desc"/>
         </VBox>
 
-        <VBox styleClass="card" spacing="8" prefWidth="340" minWidth="300">
+        <VBox styleClass="card" spacing="10" prefWidth="350" minWidth="300">
             <Label text="💡 FOOD SAVING TIP" styleClass="impact-title"/>
-            <Label text="Store food properly, prioritize items expiring within 7 days, and donate surplus food before it spoils."
-                   wrapText="true" styleClass="tip-desc"/>
+            <Label text="Store food properly, use items expiring within 7 days first, and donate surplus food before it spoils."
+                   wrapText="true" minHeight="-Infinity" styleClass="tip-desc"/>
             <Region VBox.vgrow="ALWAYS"/>
             <Label fx:id="todayExpiryBannerLabel" text="⚠ Expires Today: 0 (Click for details)"
                    onMouseClicked="#showTodayExpiryDetails"
