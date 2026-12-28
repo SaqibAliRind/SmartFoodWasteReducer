@@ -83,7 +83,7 @@ public class FoodInventoryController {
                     return;
                 }
                 FoodItem item = getTableRow().getItem();
-                setGraphic(FoodIconHelper.createFoodNameCell(name, item.getCategory()));
+                setGraphic(FoodIconHelper.createFoodNameCell(name, item.getCategory(), item.getIcon()));
                 setText(null);
             }
         });
@@ -203,6 +203,8 @@ public class FoodInventoryController {
         DatePicker expiryPicker = new DatePicker(LocalDate.parse(selected.getExpiryDate()));
         ComboBox<String> statusBox = new ComboBox<>(FXCollections.observableArrayList("Available", "Used", "Wasted"));
         statusBox.setValue(selected.getStatus());
+        ComboBox<String> iconBox = new ComboBox<>(FoodIconHelper.ICON_OPTIONS);
+        iconBox.setValue(FoodIconHelper.matchOptionForIcon(selected.getIcon()));
 
         grid.add(new Label("Food Name:"), 0, 0);
         grid.add(nameField, 1, 0);
@@ -214,6 +216,8 @@ public class FoodInventoryController {
         grid.add(expiryPicker, 1, 3);
         grid.add(new Label("Status:"), 0, 4);
         grid.add(statusBox, 1, 4);
+        grid.add(new Label("Food Icon:"), 0, 5);
+        grid.add(iconBox, 1, 5);
 
         dialog.getDialogPane().setContent(grid);
 
@@ -246,7 +250,8 @@ public class FoodInventoryController {
                 AlertHelper.showWarning("Validation Error", "Quantity must be a valid whole number.");
                 return null;
             }
-            return new FoodItem(selected.getId(), name, category, qty, exp.toString(), status);
+            return new FoodItem(selected.getId(), name, category, qty, exp.toString(), status,
+                    FoodIconHelper.extractIconEmoji(iconBox.getValue()));
         });
 
         Optional<FoodItem> result = dialog.showAndWait();

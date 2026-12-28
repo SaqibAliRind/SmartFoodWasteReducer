@@ -58,6 +58,11 @@
                 <Label text="Status *" styleClass="form-label"/>
                 <ComboBox fx:id="statusCombo" maxWidth="Infinity"/>
             </VBox>
+
+            <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="3">
+                <Label text="Food Icon" styleClass="form-label"/>
+                <ComboBox fx:id="iconCombo" maxWidth="Infinity"/>
+            </VBox>
         </GridPane>
 
         <Label fx:id="feedbackLabel" visible="false" managed="false" wrapText="true"/>

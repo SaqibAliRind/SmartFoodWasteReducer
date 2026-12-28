@@ -86,7 +86,7 @@ public class DashboardHomeController {
                     return;
                 }
                 FoodItem item = getTableRow().getItem();
-                setGraphic(FoodIconHelper.createFoodNameCell(name, item.getCategory()));
+                setGraphic(FoodIconHelper.createFoodNameCell(name, item.getCategory(), item.getIcon()));
                 setText(null);
             }
         });

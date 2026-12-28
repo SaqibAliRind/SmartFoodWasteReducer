@@ -9,9 +9,15 @@ public class FoodItem {
     private int quantity;
     private String expiryDate;
     private String status;
+    private String icon;
 
     public FoodItem(String id, String name, String category,
                     int quantity, String expiryDate, String status) {
+        this(id, name, category, quantity, expiryDate, status, null);
+    }
+
+    public FoodItem(String id, String name, String category,
+                    int quantity, String expiryDate, String status, String icon) {
 
         this.id = id;
         this.name = name;
@@ -19,6 +25,7 @@ public class FoodItem {
         this.quantity = quantity;
         this.expiryDate = expiryDate;
         this.status = status;
+        this.icon = icon;
     }
     
     
@@ -68,6 +75,14 @@ public class FoodItem {
 
     public void setStatus(String status) {
         this.status = status;
+    }
+
+    public String getIcon() {
+        return icon;
+    }
+
+    public void setIcon(String icon) {
+        this.icon = icon;
     }
 
     

@@ -4,6 +4,7 @@ import com.smartfoodwaste.main.UserSession;
 import com.smartfoodwaste.manager.FoodManager;
 import com.smartfoodwaste.model.FoodItem;
 import com.smartfoodwaste.ui.util.AlertHelper;
+import com.smartfoodwaste.ui.util.FoodIconHelper;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.ComboBox;
@@ -21,12 +22,17 @@ public class AddFoodController {
     @FXML private TextField quantityField;
     @FXML private DatePicker expiryPicker;
     @FXML private ComboBox<String> statusCombo;
+    @FXML private ComboBox<String> iconCombo;
     @FXML private Label feedbackLabel;
 
     @FXML
     public void initialize() {
         statusCombo.setItems(FXCollections.observableArrayList("Available", "Used", "Wasted"));
         statusCombo.setValue("Available");
+        if (iconCombo != null) {
+            iconCombo.setItems(FoodIconHelper.ICON_OPTIONS);
+            iconCombo.setValue(FoodIconHelper.ICON_OPTIONS.get(0));
+        }
         expiryPicker.setValue(LocalDate.now().plusDays(7));
     }
 
@@ -83,7 +89,8 @@ public class AddFoodController {
             return;
         }
 
-        FoodItem food = new FoodItem(id, name, category, quantity, expiryDate.toString(), status);
+        String selectedIcon = iconCombo != null ? FoodIconHelper.extractIconEmoji(iconCombo.getValue()) : null;
+        FoodItem food = new FoodItem(id, name, category, quantity, expiryDate.toString(), status, selectedIcon);
         FoodManager manager = null;
 
         try {
@@ -112,6 +119,9 @@ public class AddFoodController {
         quantityField.clear();
         expiryPicker.setValue(LocalDate.now().plusDays(7));
         statusCombo.setValue("Available");
+        if (iconCombo != null) {
+            iconCombo.setValue(FoodIconHelper.ICON_OPTIONS.get(0));
+        }
         hideFeedback();
     }
 

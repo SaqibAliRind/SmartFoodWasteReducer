@@ -60,6 +60,9 @@ public class FoodManager {
         document.append("quantity", food.getQuantity());
         document.append("expiryDate", food.getExpiryDate());
         document.append("status", food.getStatus());
+        if (food.getIcon() != null && !food.getIcon().isBlank()) {
+            document.append("icon", food.getIcon());
+        }
 
         foodCollection.insertOne(document);
 
@@ -87,7 +90,8 @@ public class FoodManager {
                     document.getString("category"),
                     document.getInteger("quantity"),
                     document.getString("expiryDate"),
-                    document.getString("status")
+                    document.getString("status"),
+                    document.getString("icon")
             );
 
             foodList.add(food);
@@ -125,7 +129,8 @@ public class FoodManager {
                         Updates.set("category", food.getCategory()),
                         Updates.set("quantity", food.getQuantity()),
                         Updates.set("expiryDate", food.getExpiryDate()),
-                        Updates.set("status", food.getStatus())
+                        Updates.set("status", food.getStatus()),
+                        Updates.set("icon", food.getIcon())
                 )
         );
 

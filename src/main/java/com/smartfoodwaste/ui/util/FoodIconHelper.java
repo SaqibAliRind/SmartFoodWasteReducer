@@ -1,5 +1,7 @@
 package com.smartfoodwaste.ui.util;
 
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
@@ -12,11 +14,50 @@ import javafx.scene.shape.Circle;
  */
 public final class FoodIconHelper {
 
+    public static final ObservableList<String> ICON_OPTIONS = FXCollections.observableArrayList(
+            "Auto (By Category)",
+            "🥛 Dairy / Milk",
+            "🍞 Bakery / Bread",
+            "🌾 Grains / Rice",
+            "🍎 Fruit",
+            "🥦 Vegetables",
+            "🍗 Meat / Chicken",
+            "🥚 Eggs",
+            "🍲 Cooked Meal",
+            "🥤 Beverage"
+    );
+
     private FoodIconHelper() {
     }
 
+    public static String extractIconEmoji(String selection) {
+        if (selection == null || selection.startsWith("Auto")) {
+            return null;
+        }
+        int spaceIdx = selection.indexOf(' ');
+        return spaceIdx > 0 ? selection.substring(0, spaceIdx) : selection;
+    }
+
+    public static String matchOptionForIcon(String icon) {
+        if (icon == null || icon.isBlank()) {
+            return ICON_OPTIONS.get(0);
+        }
+        for (String opt : ICON_OPTIONS) {
+            if (opt.startsWith(icon)) {
+                return opt;
+            }
+        }
+        return ICON_OPTIONS.get(0);
+    }
+
     public static HBox createFoodNameCell(String name, String category) {
-        String icon = resolveFoodIcon(name, category);
+        return createFoodNameCell(name, category, null);
+    }
+
+    public static HBox createFoodNameCell(String name, String category, String customIcon) {
+        String icon = (customIcon != null && !customIcon.isBlank())
+                ? customIcon
+                : resolveFoodIcon(name, category);
         Color bg = resolveIconBg(category);
 
         StackPane badge = new StackPane();
