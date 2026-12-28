@@ -117,41 +117,75 @@ public class LoginController {
     private void handleForgotPassword() {
         Dialog<ButtonType> dialog = new Dialog<>();
         dialog.setTitle("Reset Password");
-        dialog.setHeaderText("Verify your Username and Email to set a new password");
+        dialog.setHeaderText(null);
         if (SceneManager.getPrimaryStage() != null) {
             dialog.initOwner(SceneManager.getPrimaryStage());
         }
 
-        ButtonType resetBtn = new ButtonType("Reset Password", ButtonBar.ButtonData.OK_DONE);
-        dialog.getDialogPane().getButtonTypes().addAll(resetBtn, ButtonType.CANCEL);
+        SceneManager.applyStylesheet(dialog.getDialogPane().getScene());
+        dialog.getDialogPane().setStyle("-fx-background-color: #FFFFFF; -fx-padding: 12;");
+        dialog.getDialogPane().setPrefWidth(420);
 
-        GridPane grid = new GridPane();
-        grid.setHgap(12);
-        grid.setVgap(12);
-        grid.setPadding(new Insets(16));
+        ButtonType resetBtnType = new ButtonType("Reset Password", ButtonBar.ButtonData.OK_DONE);
+        dialog.getDialogPane().getButtonTypes().addAll(resetBtnType, ButtonType.CANCEL);
+
+        Button resetBtn = (Button) dialog.getDialogPane().lookupButton(resetBtnType);
+        Button cancelBtn = (Button) dialog.getDialogPane().lookupButton(ButtonType.CANCEL);
+        if (resetBtn != null) {
+            resetBtn.getStyleClass().add("btn-primary");
+        }
+        if (cancelBtn != null) {
+            cancelBtn.getStyleClass().add("btn-secondary");
+        }
+
+        VBox container = new VBox(12);
+        container.setPadding(new Insets(12, 14, 6, 14));
+
+        Label heading = new Label("Reset Your Password");
+        heading.getStyleClass().add("auth-title");
+        heading.setStyle("-fx-font-size: 20px;");
+
+        Label sub = new Label("Verify your registered username and email to set a new password.");
+        sub.getStyleClass().add("auth-subtitle");
+        sub.setWrapText(true);
 
         TextField userField = new TextField();
         userField.setPromptText("Registered username");
+        userField.getStyleClass().add("form-field");
+
         TextField emailField = new TextField();
-        emailField.setPromptText("Registered email");
+        emailField.setPromptText("Registered email address");
+        emailField.getStyleClass().add("form-field");
+
         PasswordField newPassField = new PasswordField();
         newPassField.setPromptText("Minimum 8 characters");
+        newPassField.getStyleClass().add("form-field");
+
         PasswordField confirmPassField = new PasswordField();
         confirmPassField.setPromptText("Re-enter new password");
+        confirmPassField.getStyleClass().add("form-field");
 
-        grid.add(new Label("Username:"), 0, 0);
-        grid.add(userField, 1, 0);
-        grid.add(new Label("Email:"), 0, 1);
-        grid.add(emailField, 1, 1);
-        grid.add(new Label("New Password:"), 0, 2);
-        grid.add(newPassField, 1, 2);
-        grid.add(new Label("Confirm Password:"), 0, 3);
-        grid.add(confirmPassField, 1, 3);
+        Label lblUser = new Label("Username");
+        lblUser.getStyleClass().add("form-label");
+        Label lblEmail = new Label("Email Address");
+        lblEmail.getStyleClass().add("form-label");
+        Label lblNew = new Label("New Password");
+        lblNew.getStyleClass().add("form-label");
+        Label lblConfirm = new Label("Confirm Password");
+        lblConfirm.getStyleClass().add("form-label");
 
-        dialog.getDialogPane().setContent(grid);
+        container.getChildren().addAll(
+                heading, sub,
+                new VBox(5, lblUser, userField),
+                new VBox(5, lblEmail, emailField),
+                new VBox(5, lblNew, newPassField),
+                new VBox(5, lblConfirm, confirmPassField)
+        );
+
+        dialog.getDialogPane().setContent(container);
 
         Optional<ButtonType> result = dialog.showAndWait();
-        if (result.isEmpty() || result.get() != resetBtn) {
+        if (result.isEmpty() || result.get() != resetBtnType) {
             return;
         }
 
