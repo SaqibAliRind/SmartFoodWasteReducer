@@ -422,13 +422,17 @@
 }
 
 .table-view .table-row-cell {
-    -fx-cell-size: 36;
+    -fx-cell-size: 40;
     -fx-border-color: transparent transparent #EDF3EF transparent;
     -fx-background-color: #FFFFFF;
 }
 
 .table-view .table-row-cell:odd {
     -fx-background-color: #F9FCFA;
+}
+
+.table-view .table-row-cell:hover {
+    -fx-background-color: #EAF5EE;
 }
 
 .table-view .table-row-cell:selected {
@@ -438,8 +442,32 @@
 
 .table-view .table-cell {
     -fx-alignment: CENTER_LEFT;
-    -fx-padding: 0 12 0 12;
+    -fx-padding: 0 14 0 14;
     -fx-text-fill: #1E2E26;
+}
+
+/* ---------- Modern Slim ScrollBars ---------- */
+.scroll-bar:vertical, .scroll-bar:horizontal {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar:vertical .thumb, .scroll-bar:horizontal .thumb {
+    -fx-background-color: rgba(35, 125, 80, 0.35);
+    -fx-background-radius: 6;
+}
+
+.scroll-bar:vertical .thumb:hover, .scroll-bar:horizontal .thumb:hover {
+    -fx-background-color: rgba(35, 125, 80, 0.6);
+}
+
+.scroll-bar .increment-button, .scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.scroll-bar .increment-arrow, .scroll-bar .decrement-arrow {
+    -fx-shape: " ";
+    -fx-padding: 0;
 }
 
 /* ---------- Status Pills ---------- */

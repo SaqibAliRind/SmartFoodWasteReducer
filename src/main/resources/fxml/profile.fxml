@@ -12,10 +12,10 @@
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.smartfoodwaste.ui.controller.ProfileController"
       spacing="18"
-      maxWidth="680">
+      alignment="TOP_CENTER">
 
     <!-- Account Info Card -->
-    <VBox styleClass="card" spacing="14">
+    <VBox styleClass="card" spacing="14" maxWidth="720">
         <Label text="Account Information" styleClass="section-heading"/>
 
         <GridPane hgap="16" vgap="10">
@@ -36,7 +36,7 @@
     </VBox>
 
     <!-- Change Password Card -->
-    <VBox styleClass="card" spacing="14">
+    <VBox styleClass="card" spacing="14" maxWidth="720">
         <VBox spacing="4">
             <Label text="Change Password" styleClass="section-heading"/>
             <Label text="Update your password using PBKDF2WithHmacSHA256 encryption." styleClass="page-subtitle"/>

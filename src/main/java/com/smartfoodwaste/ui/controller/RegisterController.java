@@ -3,6 +3,7 @@ package com.smartfoodwaste.ui.controller;
 import com.smartfoodwaste.manager.UserManager;
 import com.smartfoodwaste.model.User;
 import com.smartfoodwaste.ui.util.AlertHelper;
+import com.smartfoodwaste.ui.util.AnimationHelper;
 import com.smartfoodwaste.ui.util.SceneManager;
 import javafx.fxml.FXML;
 import javafx.scene.control.CheckBox;
@@ -42,6 +43,7 @@ public class RegisterController {
     public void initialize() {
         visiblePasswordField.textProperty().bindBidirectional(passwordField.textProperty());
         visibleConfirmPasswordField.textProperty().bindBidirectional(confirmPasswordField.textProperty());
+        AnimationHelper.playEntrance(usernameField.getParent().getParent());
     }
 
     @FXML

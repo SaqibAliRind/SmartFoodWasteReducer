@@ -14,9 +14,9 @@
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.smartfoodwaste.ui.controller.AddFoodController"
       spacing="18"
-      maxWidth="680">
+      alignment="TOP_CENTER">
 
-    <VBox styleClass="card" spacing="18">
+    <VBox styleClass="card" spacing="20" maxWidth="760">
         <VBox spacing="4">
             <Label text="Add New Food Item" styleClass="section-heading"/>
             <Label text="Enter food details below. Food ID must be unique and contain no spaces."

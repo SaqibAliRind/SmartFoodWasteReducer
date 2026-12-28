@@ -119,8 +119,25 @@
     -fx-background-color: #1B2F25;
 }
 
+.table-view .table-row-cell:hover {
+    -fx-background-color: #213B2E;
+}
+
 .table-view .table-row-cell:selected {
     -fx-background-color: #23573E;
+}
+
+.date-picker > .arrow-button {
+    -fx-background-color: #1F3D2F;
+    -fx-background-radius: 0 8 8 0;
+}
+
+.date-picker > .arrow-button > .arrow {
+    -fx-background-color: #8CE0B3;
+}
+
+.scroll-bar:vertical .thumb, .scroll-bar:horizontal .thumb {
+    -fx-background-color: rgba(140, 224, 179, 0.3);
 }
 
 .table-view .table-cell {
