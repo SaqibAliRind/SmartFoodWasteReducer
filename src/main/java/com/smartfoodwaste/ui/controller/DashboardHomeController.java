@@ -3,7 +3,6 @@ package com.smartfoodwaste.ui.controller;
 import com.smartfoodwaste.main.UserSession;
 import com.smartfoodwaste.manager.FoodManager;
 import com.smartfoodwaste.model.FoodItem;
-import com.smartfoodwaste.service.DemoDataSeeder;
 import com.smartfoodwaste.ui.util.AlertHelper;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
@@ -29,7 +28,6 @@ import java.util.TreeMap;
 public class DashboardHomeController {
 
     @FXML private Button quickAddButton;
-    @FXML private Button seedDataButton;
     @FXML private Label totalRecordsLabel;
     @FXML private Label availableCountLabel;
     @FXML private Label usedCountLabel;
@@ -68,10 +66,6 @@ public class DashboardHomeController {
         quickAddButton.setVisible(admin);
         quickAddButton.setManaged(admin);
         quickAddButton.setDisable(!admin);
-        if (seedDataButton != null) {
-            seedDataButton.setVisible(admin);
-            seedDataButton.setManaged(admin);
-        }
 
         colId.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getId()));
         colName.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getName()));
@@ -229,28 +223,6 @@ public class DashboardHomeController {
         int start = Math.max(0, foodList.size() - 5);
         List<FoodItem> recent = foodList.subList(start, foodList.size());
         recentTable.setItems(FXCollections.observableArrayList(recent));
-    }
-
-    @FXML
-    private void handleSeedDemoData() {
-        if (!UserSession.isAdmin()) {
-            AlertHelper.showError("Access Denied", "Only Admin users can seed demo data.");
-            return;
-        }
-        boolean confirmed = AlertHelper.showConfirmation(
-                "Seed Sample Demo Data",
-                "Insert sample food items and donations (skipping any existing IDs) into MongoDB?"
-        );
-        if (!confirmed) {
-            return;
-        }
-        try {
-            int inserted = DemoDataSeeder.seedSampleData();
-            AlertHelper.showInfo("Demo Data Seeded", inserted + " new sample record(s) added to MongoDB.");
-            refreshData();
-        } catch (Exception ex) {
-            AlertHelper.showError("Seed Error", "Failed to seed demo data: " + ex.getMessage());
-        }
     }
 
     @FXML

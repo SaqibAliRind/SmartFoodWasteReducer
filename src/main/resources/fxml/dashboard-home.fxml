@@ -26,7 +26,6 @@
         <Region HBox.hgrow="ALWAYS"/>
         <Button fx:id="quickAddButton" text="+ Add Food" onAction="#handleQuickAdd" styleClass="btn-primary"/>
         <Button text="View Inventory" onAction="#handleQuickView" styleClass="btn-secondary"/>
-        <Button fx:id="seedDataButton" text="Seed Demo Data" onAction="#handleSeedDemoData" styleClass="btn-outline"/>
         <Button text="Refresh" onAction="#refreshData" styleClass="btn-outline"/>
     </HBox>
 
