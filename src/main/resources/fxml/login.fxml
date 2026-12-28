@@ -7,6 +7,7 @@
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
@@ -21,7 +22,7 @@
     </padding>
 
     <!-- Left Brand / Hero Panel -->
-    <VBox styleClass="auth-brand-panel" alignment="CENTER_LEFT" spacing="16" maxWidth="380">
+    <VBox styleClass="auth-brand-panel" alignment="CENTER_LEFT" spacing="16" maxWidth="420" HBox.hgrow="ALWAYS">
         <Label text="🌿" style="-fx-font-size: 52px;"/>
         <Label text="Smart Food Waste Reducer" styleClass="auth-hero-title" wrapText="true"/>
         <Label text="Monitor inventory, track expiry dates, reduce waste, and coordinate food donations sustainably."
@@ -53,6 +54,9 @@
             </StackPane>
             <CheckBox fx:id="showPasswordCheck" text="Show password" onAction="#togglePasswordVisibility"
                       style="-fx-text-fill: #5C7065; -fx-font-size: 12px;"/>
+            <HBox alignment="CENTER_RIGHT">
+                <Button text="Forgot Password?" onAction="#handleForgotPassword" styleClass="btn-link"/>
+            </HBox>
         </VBox>
 
         <Label fx:id="errorLabel" styleClass="error-label" wrapText="true" visible="false" managed="false"/>

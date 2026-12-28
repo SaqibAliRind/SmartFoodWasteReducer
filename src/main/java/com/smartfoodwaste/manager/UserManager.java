@@ -188,6 +188,58 @@ public boolean promoteUserToAdmin(String email) {
     return true;
 }
 
+    // Change Password (verifies current password first)
+    public void changePassword(String username, String currentPassword, String newPassword) throws Exception {
+        if (newPassword == null || newPassword.length() < 8) {
+            throw new IllegalArgumentException("New password must be at least 8 characters long.");
+        }
+
+        User verified = loginUser(username, currentPassword);
+        if (verified == null) {
+            throw new IllegalArgumentException("Current password is incorrect.");
+        }
+
+        byte[] newSalt = generateSalt();
+        String newHash = hashPassword(newPassword, newSalt);
+
+        userCollection.updateOne(
+                Filters.eq("username", username),
+                new Document("$set", new Document("passwordHash", newHash)
+                        .append("passwordSalt", Base64.getEncoder().encodeToString(newSalt)))
+        );
+    }
+
+    // Reset Password using Username + Email verification (Forgot Password)
+    public boolean resetPassword(String username, String email, String newPassword) throws Exception {
+        if (username == null || username.trim().isEmpty() || email == null || email.trim().isEmpty()) {
+            throw new IllegalArgumentException("Username and email are required.");
+        }
+        if (newPassword == null || newPassword.length() < 8) {
+            throw new IllegalArgumentException("New password must be at least 8 characters long.");
+        }
+
+        Document userDoc = userCollection.find(
+                Filters.and(
+                        Filters.eq("username", username.trim()),
+                        Filters.eq("email", email.trim())
+                )
+        ).first();
+
+        if (userDoc == null) {
+            return false;
+        }
+
+        byte[] newSalt = generateSalt();
+        String newHash = hashPassword(newPassword, newSalt);
+
+        userCollection.updateOne(
+                Filters.eq("_id", userDoc.getObjectId("_id")),
+                new Document("$set", new Document("passwordHash", newHash)
+                        .append("passwordSalt", Base64.getEncoder().encodeToString(newSalt)))
+        );
+        return true;
+    }
+
     // Close MongoDB Connection
     public void closeConnection() {
 

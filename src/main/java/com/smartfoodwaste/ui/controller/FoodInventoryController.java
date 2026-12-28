@@ -54,7 +54,11 @@ public class FoodInventoryController {
     @FXML
     public void initialize() {
         boolean admin = UserSession.isAdmin();
+        updateButton.setVisible(admin);
+        updateButton.setManaged(admin);
         updateButton.setDisable(!admin);
+        deleteButton.setVisible(admin);
+        deleteButton.setManaged(admin);
         deleteButton.setDisable(!admin);
 
         statusFilterCombo.setItems(FXCollections.observableArrayList("All", "Available", "Used", "Wasted"));

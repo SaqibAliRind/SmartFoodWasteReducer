@@ -65,6 +65,8 @@ public class DashboardHomeController {
     @FXML
     public void initialize() {
         boolean admin = UserSession.isAdmin();
+        quickAddButton.setVisible(admin);
+        quickAddButton.setManaged(admin);
         quickAddButton.setDisable(!admin);
         if (seedDataButton != null) {
             seedDataButton.setVisible(admin);

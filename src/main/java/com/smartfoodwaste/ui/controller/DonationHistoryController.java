@@ -45,7 +45,10 @@ public class DonationHistoryController {
     @FXML
     public void initialize() {
         if (updateStatusButton != null) {
-            updateStatusButton.setDisable(!UserSession.isAdmin());
+            boolean admin = UserSession.isAdmin();
+            updateStatusButton.setVisible(admin);
+            updateStatusButton.setManaged(admin);
+            updateStatusButton.setDisable(!admin);
         }
         colDonationId.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getDonationId()));
         colFoodName.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getFoodName()));

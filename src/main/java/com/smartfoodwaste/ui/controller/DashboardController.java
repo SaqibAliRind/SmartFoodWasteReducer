@@ -4,10 +4,13 @@ import com.smartfoodwaste.main.UserSession;
 import com.smartfoodwaste.model.User;
 import com.smartfoodwaste.report.PDFReportGenerator;
 import com.smartfoodwaste.ui.util.AlertHelper;
+import com.smartfoodwaste.ui.util.AnimationHelper;
+import com.smartfoodwaste.ui.util.NotificationHelper;
 import com.smartfoodwaste.ui.util.SceneManager;
 import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -44,6 +47,7 @@ public class DashboardController {
     @FXML private Button navDonate;
     @FXML private Button navDonationHistory;
     @FXML private Button navRecipes;
+    @FXML private Button navProfile;
 
     private List<Button> navButtons;
     private Timeline clockTimeline;
@@ -58,7 +62,7 @@ public class DashboardController {
 
         navButtons = List.of(
                 navDashboard, navInventory, navAddFood, navExpiry, navSuggestions,
-                navAnalytics, navReports, navDonate, navDonationHistory, navRecipes
+                navAnalytics, navReports, navDonate, navDonationHistory, navRecipes, navProfile
         );
 
         setupUserHeader();
@@ -66,6 +70,18 @@ public class DashboardController {
         updateThemeButtonText();
         startClock();
         openDashboardHome();
+        triggerStartupExpiryNotification();
+    }
+
+    private void triggerStartupExpiryNotification() {
+        Thread notifier = new Thread(() -> {
+            String summary = NotificationHelper.buildExpirySummary();
+            if (summary != null) {
+                NotificationHelper.notifyDesktopIfSupported("Smart Food Waste Reducer - Expiry Alert", summary);
+            }
+        });
+        notifier.setDaemon(true);
+        notifier.start();
     }
 
     @FXML
@@ -91,9 +107,15 @@ public class DashboardController {
 
     private void applyRolePermissions() {
         boolean admin = UserSession.isAdmin();
-        navAddFood.setDisable(!admin);
-        navReports.setDisable(!admin);
-        navDonationHistory.setDisable(!admin);
+        setNavVisibility(navAddFood, admin);
+        setNavVisibility(navReports, admin);
+        setNavVisibility(navDonationHistory, admin);
+    }
+
+    private void setNavVisibility(Button button, boolean visible) {
+        button.setVisible(visible);
+        button.setManaged(visible);
+        button.setDisable(!visible);
     }
 
     private void startClock() {
@@ -219,6 +241,15 @@ public class DashboardController {
     }
 
     @FXML
+    public void openProfile() {
+        loadPage("/fxml/profile.fxml",
+                "My Profile & Security",
+                "View your account details and update your password.",
+                navProfile,
+                null);
+    }
+
+    @FXML
     private void handleLogout() {
         boolean confirmed = AlertHelper.showConfirmation(
                 "Confirm Logout",
@@ -242,6 +273,7 @@ public class DashboardController {
                 controllerInitializer.accept(loader.getController());
             }
             contentContainer.getChildren().setAll(view);
+            AnimationHelper.playEntrance(view);
             headerTitleLabel.setText(title);
             headerSubtitleLabel.setText(subtitle);
             setActiveNav(activeButton);
