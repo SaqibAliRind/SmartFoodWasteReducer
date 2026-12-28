@@ -17,6 +17,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 
 import java.util.Optional;
@@ -25,6 +26,9 @@ public class LoginController {
 
     @FXML
     private VBox heroPanel;
+
+    @FXML
+    private StackPane heroBadge;
 
     @FXML
     private VBox loginCard;
@@ -51,6 +55,7 @@ public class LoginController {
     public void initialize() {
         visiblePasswordField.textProperty().bindBidirectional(passwordField.textProperty());
         AnimationHelper.playLoginEntrance(heroPanel, loginCard);
+        AnimationHelper.playGentleFloat(heroBadge);
     }
 
     @FXML

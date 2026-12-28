@@ -3,6 +3,7 @@ package com.smartfoodwaste.ui.controller;
 import com.smartfoodwaste.manager.FoodManager;
 import com.smartfoodwaste.model.FoodItem;
 import com.smartfoodwaste.ui.util.AlertHelper;
+import com.smartfoodwaste.ui.util.AnimationHelper;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -87,7 +88,7 @@ public class FoodAnalyticsController {
         wastedQtyLabel.setText(String.valueOf(wastedQty));
 
         utilizationLabel.setText("Food Utilization: " + utilizationPct + "%");
-        utilizationProgress.setProgress(totalQty > 0 ? (usedQty * 1.0) / totalQty : 0.0);
+        AnimationHelper.animateProgress(utilizationProgress, totalQty > 0 ? (usedQty * 1.0) / totalQty : 0.0);
 
         // 1. Pie Chart
         ObservableList<PieChart.Data> pieData = FXCollections.observableArrayList(

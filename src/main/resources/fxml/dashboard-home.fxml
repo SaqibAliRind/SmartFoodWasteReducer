@@ -110,12 +110,12 @@
     <HBox spacing="14">
         <VBox styleClass="card" spacing="8" HBox.hgrow="ALWAYS" prefWidth="420">
             <Label text="Food Quantity Distribution" styleClass="section-heading"/>
-            <PieChart fx:id="statusPieChart" animated="false" prefHeight="250" legendSide="BOTTOM"/>
+            <PieChart fx:id="statusPieChart" animated="true" prefHeight="250" legendSide="BOTTOM"/>
         </VBox>
 
         <VBox styleClass="card" spacing="8" HBox.hgrow="ALWAYS" prefWidth="480">
             <Label text="Quantity by Category" styleClass="section-heading"/>
-            <BarChart fx:id="categoryBarChart" animated="false" legendVisible="false" prefHeight="250">
+            <BarChart fx:id="categoryBarChart" animated="true" legendVisible="false" prefHeight="250">
                 <xAxis>
                     <CategoryAxis label="Category"/>
                 </xAxis>

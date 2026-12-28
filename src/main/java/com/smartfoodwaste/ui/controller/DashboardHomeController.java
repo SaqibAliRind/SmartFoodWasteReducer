@@ -4,6 +4,8 @@ import com.smartfoodwaste.main.UserSession;
 import com.smartfoodwaste.manager.FoodManager;
 import com.smartfoodwaste.model.FoodItem;
 import com.smartfoodwaste.ui.util.AlertHelper;
+import com.smartfoodwaste.ui.util.AnimationHelper;
+import com.smartfoodwaste.ui.util.FoodIconHelper;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -73,6 +75,21 @@ public class DashboardHomeController {
         colQuantity.setCellValueFactory(cell -> new SimpleIntegerProperty(cell.getValue().getQuantity()));
         colExpiry.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getExpiryDate()));
         colStatus.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getStatus()));
+
+        colName.setCellFactory(col -> new TableCell<>() {
+            @Override
+            protected void updateItem(String name, boolean empty) {
+                super.updateItem(name, empty);
+                if (empty || name == null || getTableRow() == null || getTableRow().getItem() == null) {
+                    setGraphic(null);
+                    setText(null);
+                    return;
+                }
+                FoodItem item = getTableRow().getItem();
+                setGraphic(FoodIconHelper.createFoodNameCell(name, item.getCategory()));
+                setText(null);
+            }
+        });
 
         colStatus.setCellFactory(col -> new TableCell<>() {
             private final Label badge = new Label();
@@ -194,7 +211,7 @@ public class DashboardHomeController {
 
         impactValueLabel.setText(usedQty + " Units of Food Utilized");
         utilizationLabel.setText("Utilization: " + utilizationRounded + "%");
-        utilizationProgress.setProgress(utilization / 100.0);
+        AnimationHelper.animateProgress(utilizationProgress, utilization / 100.0);
 
         if (statusPieChart != null) {
             statusPieChart.setData(FXCollections.observableArrayList(

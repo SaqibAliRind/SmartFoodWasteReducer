@@ -4,7 +4,9 @@ import com.smartfoodwaste.main.UserSession;
 import com.smartfoodwaste.manager.FoodManager;
 import com.smartfoodwaste.model.FoodItem;
 import com.smartfoodwaste.ui.util.AlertHelper;
+import com.smartfoodwaste.ui.util.AnimationHelper;
 import com.smartfoodwaste.ui.util.CsvExporter;
+import com.smartfoodwaste.ui.util.FoodIconHelper;
 import com.smartfoodwaste.ui.util.SceneManager;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
@@ -71,6 +73,21 @@ public class FoodInventoryController {
         colExpiry.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getExpiryDate()));
         colStatus.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getStatus()));
 
+        colName.setCellFactory(col -> new TableCell<>() {
+            @Override
+            protected void updateItem(String name, boolean empty) {
+                super.updateItem(name, empty);
+                if (empty || name == null || getTableRow() == null || getTableRow().getItem() == null) {
+                    setGraphic(null);
+                    setText(null);
+                    return;
+                }
+                FoodItem item = getTableRow().getItem();
+                setGraphic(FoodIconHelper.createFoodNameCell(name, item.getCategory()));
+                setText(null);
+            }
+        });
+
         colStatus.setCellFactory(col -> new TableCell<>() {
             private final Label badge = new Label();
 
@@ -115,6 +132,7 @@ public class FoodInventoryController {
             List<FoodItem> list = manager.getAllFood();
             masterData.setAll(list);
             applyFilters();
+            AnimationHelper.playEntrance(foodTable);
         } catch (Exception ex) {
             AlertHelper.showError("Database Error", "Unable to load food items: " + ex.getMessage());
         } finally {

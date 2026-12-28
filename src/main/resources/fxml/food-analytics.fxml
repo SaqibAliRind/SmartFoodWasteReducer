@@ -60,11 +60,11 @@
     <!-- Native JavaFX Charts in TabPane -->
     <TabPane tabClosingPolicy="UNAVAILABLE" styleClass="card" VBox.vgrow="ALWAYS" prefHeight="380">
         <Tab text="Food Distribution">
-            <PieChart fx:id="distributionPieChart" title="Food Quantity Distribution" animated="false"/>
+            <PieChart fx:id="distributionPieChart" title="Food Quantity Distribution" animated="true"/>
         </Tab>
 
         <Tab text="Used vs Wasted">
-            <BarChart fx:id="usedVsWastedChart" title="Used vs Wasted Food Quantity" animated="false" legendVisible="false">
+            <BarChart fx:id="usedVsWastedChart" title="Used vs Wasted Food Quantity" animated="true" legendVisible="false">
                 <xAxis>
                     <CategoryAxis label="Food Status"/>
                 </xAxis>
@@ -75,7 +75,7 @@
         </Tab>
 
         <Tab text="Category Analysis">
-            <BarChart fx:id="categoryBarChart" title="Category-wise Food Quantity" animated="false" legendVisible="false">
+            <BarChart fx:id="categoryBarChart" title="Category-wise Food Quantity" animated="true" legendVisible="false">
                 <xAxis>
                     <CategoryAxis label="Food Category"/>
                 </xAxis>

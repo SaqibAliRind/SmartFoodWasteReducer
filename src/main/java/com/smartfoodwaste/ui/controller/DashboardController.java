@@ -5,6 +5,7 @@ import com.smartfoodwaste.model.User;
 import com.smartfoodwaste.report.PDFReportGenerator;
 import com.smartfoodwaste.ui.util.AlertHelper;
 import com.smartfoodwaste.ui.util.AnimationHelper;
+import com.smartfoodwaste.ui.util.FoodIconHelper;
 import com.smartfoodwaste.ui.util.NotificationHelper;
 import com.smartfoodwaste.ui.util.SceneManager;
 import javafx.animation.Animation;
@@ -17,6 +18,7 @@ import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.util.Duration;
 
@@ -33,6 +35,7 @@ public class DashboardController {
     @FXML private Label headerTitleLabel;
     @FXML private Label headerSubtitleLabel;
     @FXML private Label clockLabel;
+    @FXML private HBox userPillBox;
     @FXML private Label usernameLabel;
     @FXML private Label roleBadgeLabel;
     @FXML private Button themeToggleButton;
@@ -66,6 +69,7 @@ public class DashboardController {
                 navDashboard, navInventory, navAddFood, navExpiry, navSuggestions,
                 navAnalytics, navReports, navDonate, navDonationHistory, navRecipes, navProfile
         );
+        navButtons.forEach(AnimationHelper::attachSidebarHover);
 
         setupUserHeader();
         applyRolePermissions();
@@ -101,6 +105,9 @@ public class DashboardController {
     private void setupUserHeader() {
         User currentUser = UserSession.getCurrentUser();
         usernameLabel.setText(currentUser.getUsername());
+        if (userPillBox != null && userPillBox.getChildren().size() == 2) {
+            userPillBox.getChildren().add(0, FoodIconHelper.createUserAvatar(currentUser.getUsername(), 12));
+        }
         boolean admin = UserSession.isAdmin();
         roleBadgeLabel.setText(admin ? "ADMIN" : "USER");
         roleBadgeLabel.getStyleClass().removeAll("role-badge-admin", "role-badge-user");

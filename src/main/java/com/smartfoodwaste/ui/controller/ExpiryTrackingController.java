@@ -3,6 +3,8 @@ package com.smartfoodwaste.ui.controller;
 import com.smartfoodwaste.manager.FoodManager;
 import com.smartfoodwaste.model.FoodItem;
 import com.smartfoodwaste.ui.util.AlertHelper;
+import com.smartfoodwaste.ui.util.AnimationHelper;
+import com.smartfoodwaste.ui.util.FoodIconHelper;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleLongProperty;
 import javafx.beans.property.SimpleStringProperty;
@@ -65,6 +67,21 @@ public class ExpiryTrackingController {
         colDaysLeft.setCellValueFactory(c -> new SimpleLongProperty(c.getValue().daysLeft()));
         colExpiryStatus.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().expiryStatus()));
         colStockAlert.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().stockAlert()));
+
+        colName.setCellFactory(col -> new TableCell<>() {
+            @Override
+            protected void updateItem(String name, boolean empty) {
+                super.updateItem(name, empty);
+                if (empty || name == null || getTableRow() == null || getTableRow().getItem() == null) {
+                    setGraphic(null);
+                    setText(null);
+                    return;
+                }
+                ExpiryRow row = getTableRow().getItem();
+                setGraphic(FoodIconHelper.createFoodNameCell(name, row.category()));
+                setText(null);
+            }
+        });
 
         colExpiryStatus.setCellFactory(col -> new TableCell<>() {
             private final Label badge = new Label();
@@ -174,6 +191,7 @@ public class ExpiryTrackingController {
             within7DaysLabel.setText(String.valueOf(within7Days));
             lowStockCountLabel.setText(String.valueOf(lowStock));
             applyFilter();
+            AnimationHelper.playEntrance(expiryTable);
 
         } catch (Exception ex) {
             AlertHelper.showError("Expiry Tracking Error", "Unable to load expiry data: " + ex.getMessage());

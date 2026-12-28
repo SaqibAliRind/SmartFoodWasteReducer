@@ -4,12 +4,15 @@ import com.smartfoodwaste.main.UserSession;
 import com.smartfoodwaste.manager.UserManager;
 import com.smartfoodwaste.model.User;
 import com.smartfoodwaste.ui.util.AlertHelper;
+import com.smartfoodwaste.ui.util.FoodIconHelper;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
+import javafx.scene.layout.HBox;
 
 public class ProfileController {
 
+    @FXML private HBox avatarContainer;
     @FXML private Label usernameLabel;
     @FXML private Label emailLabel;
     @FXML private Label roleLabel;
@@ -24,6 +27,9 @@ public class ProfileController {
         User user = UserSession.getCurrentUser();
         if (user == null) {
             return;
+        }
+        if (avatarContainer != null) {
+            avatarContainer.getChildren().setAll(FoodIconHelper.createUserAvatar(user.getUsername(), 26));
         }
         usernameLabel.setText(user.getUsername());
         emailLabel.setText(user.getEmail());

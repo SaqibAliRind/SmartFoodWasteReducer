@@ -25,7 +25,7 @@
         <!-- Left Brand Panel -->
         <VBox fx:id="heroPanel" styleClass="auth-brand-panel" alignment="CENTER_LEFT" spacing="16"
               maxWidth="420" HBox.hgrow="ALWAYS">
-            <StackPane prefWidth="64" prefHeight="64" maxWidth="64" maxHeight="64"
+            <StackPane fx:id="heroBadge" prefWidth="64" prefHeight="64" maxWidth="64" maxHeight="64"
                        style="-fx-background-color: rgba(255,255,255,0.16); -fx-background-radius: 16;">
                 <SVGPath content="M17,8C8,10 5.9,16.17 3.82,21.34L5.71,22L6.66,19.7C7.14,19.87 7.64,20 8,20C19,20 22,3 22,3C21,5 14,5.25 9,6.25C4,7.25 2,11.5 2,13.5C2,15.5 3.75,17.25 3.75,17.25C7,8 17,8 17,8Z"
                          fill="#FFFFFF" scaleX="1.4" scaleY="1.4"/>

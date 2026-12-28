@@ -77,7 +77,7 @@
 
                     <Button fx:id="themeToggleButton" text="🌙 Dark" onAction="#handleToggleTheme" styleClass="btn-outline"/>
 
-                    <HBox alignment="CENTER" spacing="8" styleClass="user-pill-box">
+                    <HBox fx:id="userPillBox" alignment="CENTER" spacing="8" styleClass="user-pill-box">
                         <Label fx:id="usernameLabel" text="User" styleClass="user-chip"/>
                         <Label fx:id="roleBadgeLabel" text="User" styleClass="role-badge-user"/>
                     </HBox>
