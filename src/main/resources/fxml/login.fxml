@@ -35,9 +35,9 @@
                    styleClass="auth-hero-subtitle" wrapText="true" minHeight="-Infinity"/>
             <Separator style="-fx-opacity: 0.25; -fx-padding: 6 0 6 0;"/>
             <VBox spacing="10">
-                <Label text="✓  MongoDB Cloud Food Inventory" style="-fx-text-fill: #E6F4EA; -fx-font-size: 13px;"/>
-                <Label text="✓  Expiry Date &amp; Low-Stock Alerts" style="-fx-text-fill: #E6F4EA; -fx-font-size: 13px;"/>
-                <Label text="✓  Charts, Recipes, Donations &amp; PDF Reports" style="-fx-text-fill: #E6F4EA; -fx-font-size: 13px;"/>
+                <Label text="✓  Manage Daily Food Stock" style="-fx-text-fill: #E6F4EA; -fx-font-size: 13px;"/>
+                <Label text="✓  Check Expiry Dates &amp; Alerts" style="-fx-text-fill: #E6F4EA; -fx-font-size: 13px;"/>
+                <Label text="✓  Share Surplus Food &amp; Recipes" style="-fx-text-fill: #E6F4EA; -fx-font-size: 13px;"/>
             </VBox>
         </VBox>
 
