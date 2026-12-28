@@ -8,6 +8,7 @@ import com.smartfoodwaste.main.UserSession;
 import com.mongodb.client.MongoCollection;
 import com.mongodb.client.MongoDatabase;
 import com.mongodb.client.model.Filters;
+import com.mongodb.client.model.Updates;
 
 import org.bson.Document;
 
@@ -93,6 +94,21 @@ public class DonationManager {
         }
 
         return donationList;
+    }
+
+    // Update Donation Status - Admin Only
+    public void updateDonationStatus(String donationId, String newStatus) {
+
+        requireAdmin();
+
+        var result = donationCollection.updateOne(
+                Filters.eq("donationId", donationId),
+                Updates.set("status", newStatus)
+        );
+
+        if (result.getMatchedCount() == 0) {
+            throw new IllegalArgumentException("Donation ID not found!");
+        }
     }
 
     // Close MongoDB Connection

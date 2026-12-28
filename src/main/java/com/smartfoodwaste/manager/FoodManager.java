@@ -113,6 +113,29 @@ public class FoodManager {
         System.out.println("Food Updated Successfully!");
     }
 
+    // Update Full Food Details - Admin Only
+    public void updateFoodItem(FoodItem food) {
+
+        requireAdmin();
+
+        var result = foodCollection.updateOne(
+                Filters.eq("id", food.getId()),
+                Updates.combine(
+                        Updates.set("name", food.getName()),
+                        Updates.set("category", food.getCategory()),
+                        Updates.set("quantity", food.getQuantity()),
+                        Updates.set("expiryDate", food.getExpiryDate()),
+                        Updates.set("status", food.getStatus())
+                )
+        );
+
+        if (result.getMatchedCount() == 0) {
+            throw new IllegalArgumentException("Food ID not found!");
+        }
+
+        System.out.println("Food Item Updated Successfully!");
+    }
+
     // Delete Food - Admin Only
     public void deleteFood(String id) {
 

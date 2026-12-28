@@ -58,6 +58,7 @@ public class PDFReportGenerator {
 }
 
         Document document = new Document();
+        FoodManager manager = new FoodManager();
 
         try {
 
@@ -71,8 +72,6 @@ public class PDFReportGenerator {
             document.open();
 
             // Fetch food records from MongoDB
-
-            FoodManager manager = new FoodManager();
             List<FoodItem> foodList = manager.getAllFood();
 
             // Report Title
@@ -250,9 +249,12 @@ public class PDFReportGenerator {
 
         } catch (DocumentException | IOException e) {
 
-            System.out.println(
-                    "PDF Generation Error: " + e.getMessage()
+            throw new RuntimeException(
+                    "PDF Generation Error: " + e.getMessage(),
+                    e
             );
+        } finally {
+            manager.closeConnection();
         }
     }
 }

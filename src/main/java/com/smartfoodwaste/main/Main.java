@@ -1,24 +1,24 @@
-
 package com.smartfoodwaste.main;
 
-import com.formdev.flatlaf.FlatLightLaf;
-import javax.swing.SwingUtilities;
-import javax.swing.UIManager;
+import com.smartfoodwaste.ui.util.SceneManager;
+import javafx.application.Application;
+import javafx.stage.Stage;
 
-import com.smartfoodwaste.gui.LoginFrame;
+public class Main extends Application {
 
-public class Main {
+    @Override
+    public void start(Stage primaryStage) {
+        SceneManager.setPrimaryStage(primaryStage);
+        SceneManager.switchScene(
+                "/fxml/login.fxml",
+                "Smart Food Waste Reducer - Login",
+                960,
+                600,
+                true
+        );
+    }
 
     public static void main(String[] args) {
-
-        try {
-            UIManager.setLookAndFeel(new FlatLightLaf());
-        } catch (Exception e) {
-            System.out.println("Theme loading failed!");
-        }
-
-        SwingUtilities.invokeLater(() -> {
-            new LoginFrame();
-        });
+        launch(args);
     }
 }

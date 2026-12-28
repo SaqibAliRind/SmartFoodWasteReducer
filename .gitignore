@@ -1,2 +1,8 @@
 .env
 target/
+*.pdf
+*.class
+.DS_Store
+Thumbs.db
+.idea/
+*.iml

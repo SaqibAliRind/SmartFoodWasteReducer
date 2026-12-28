@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.smartfoodwaste.ui.controller.AddFoodController"
+      spacing="18"
+      maxWidth="680">
+
+    <VBox styleClass="card" spacing="18">
+        <VBox spacing="4">
+            <Label text="Add New Food Item" styleClass="section-heading"/>
+            <Label text="Enter food details below. Food ID must be unique and contain no spaces."
+                   styleClass="page-subtitle"/>
+        </VBox>
+
+        <GridPane hgap="16" vgap="14">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="50"/>
+                <ColumnConstraints percentWidth="50"/>
+            </columnConstraints>
+
+            <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                <Label text="Food ID *" styleClass="form-label"/>
+                <TextField fx:id="idField" promptText="e.g. F101" styleClass="form-field"/>
+            </VBox>
+
+            <VBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                <Label text="Food Name *" styleClass="form-label"/>
+                <TextField fx:id="nameField" promptText="e.g. Rice, Milk, Apples" styleClass="form-field"/>
+            </VBox>
+
+            <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                <Label text="Category *" styleClass="form-label"/>
+                <TextField fx:id="categoryField" promptText="e.g. Grains, Dairy, Produce" styleClass="form-field"/>
+            </VBox>
+
+            <VBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                <Label text="Quantity *" styleClass="form-label"/>
+                <TextField fx:id="quantityField" promptText="Positive whole number" styleClass="form-field"/>
+            </VBox>
+
+            <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                <Label text="Expiry Date (YYYY-MM-DD) *" styleClass="form-label"/>
+                <DatePicker fx:id="expiryPicker" promptText="Select expiry date" maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                <Label text="Status *" styleClass="form-label"/>
+                <ComboBox fx:id="statusCombo" maxWidth="Infinity"/>
+            </VBox>
+        </GridPane>
+
+        <Label fx:id="feedbackLabel" visible="false" managed="false" wrapText="true"/>
+
+        <HBox spacing="12">
+            <Button text="Save Food Item" onAction="#handleSaveFood" styleClass="btn-primary"/>
+            <Button text="Clear Form" onAction="#handleClear" styleClass="btn-secondary"/>
+        </HBox>
+    </VBox>
+
+</VBox>

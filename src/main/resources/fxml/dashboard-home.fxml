@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.smartfoodwaste.ui.controller.DashboardHomeController"
+      spacing="18">
+
+    <!-- Top Action Bar -->
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <Label text="Live Inventory &amp; Sustainability Metrics" styleClass="section-heading"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="quickAddButton" text="+ Add Food" onAction="#handleQuickAdd" styleClass="btn-primary"/>
+        <Button text="View Inventory" onAction="#handleQuickView" styleClass="btn-secondary"/>
+        <Button text="Refresh" onAction="#refreshData" styleClass="btn-outline"/>
+    </HBox>
+
+    <!-- 8 Statistics Cards (4x2 Grid) -->
+    <GridPane hgap="14" vgap="14">
+        <columnConstraints>
+            <ColumnConstraints percentWidth="25"/>
+            <ColumnConstraints percentWidth="25"/>
+            <ColumnConstraints percentWidth="25"/>
+            <ColumnConstraints percentWidth="25"/>
+        </columnConstraints>
+
+        <VBox styleClass="stat-card, stat-card-green" spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="0">
+            <Label text="TOTAL FOOD RECORDS" styleClass="stat-card-title"/>
+            <Label fx:id="totalRecordsLabel" text="0" styleClass="stat-card-value"/>
+        </VBox>
+
+        <VBox styleClass="stat-card, stat-card-green" spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="0">
+            <Label text="AVAILABLE FOOD" styleClass="stat-card-title"/>
+            <Label fx:id="availableCountLabel" text="0" styleClass="stat-card-value"/>
+        </VBox>
+
+        <VBox styleClass="stat-card, stat-card-blue" spacing="6" GridPane.columnIndex="2" GridPane.rowIndex="0">
+            <Label text="USED FOOD" styleClass="stat-card-title"/>
+            <Label fx:id="usedCountLabel" text="0" styleClass="stat-card-value" style="-fx-text-fill: #2563EB;"/>
+        </VBox>
+
+        <VBox styleClass="stat-card, stat-card-red" spacing="6" GridPane.columnIndex="3" GridPane.rowIndex="0">
+            <Label text="WASTED FOOD" styleClass="stat-card-title"/>
+            <Label fx:id="wastedCountLabel" text="0" styleClass="stat-card-value" style="-fx-text-fill: #DC2626;"/>
+        </VBox>
+
+        <VBox styleClass="stat-card, stat-card-green" spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="1">
+            <Label text="TOTAL FOOD QUANTITY" styleClass="stat-card-title"/>
+            <Label fx:id="totalQuantityLabel" text="0" styleClass="stat-card-value"/>
+        </VBox>
+
+        <VBox styleClass="stat-card, stat-card-red" spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="1"
+              onMouseClicked="#showExpiredDetails" style="-fx-cursor: hand;">
+            <Label text="EXPIRED FOOD (CLICK)" styleClass="stat-card-title"/>
+            <Label fx:id="expiredCountLabel" text="0" styleClass="stat-card-value" style="-fx-text-fill: #DC2626;"/>
+        </VBox>
+
+        <VBox styleClass="stat-card, stat-card-amber" spacing="6" GridPane.columnIndex="2" GridPane.rowIndex="1"
+              onMouseClicked="#showExpiringSoonDetails" style="-fx-cursor: hand;">
+            <Label text="EXPIRING SOON ≤7D (CLICK)" styleClass="stat-card-title"/>
+            <Label fx:id="expiringSoonCountLabel" text="0" styleClass="stat-card-value" style="-fx-text-fill: #D97706;"/>
+        </VBox>
+
+        <VBox styleClass="stat-card, stat-card-amber" spacing="6" GridPane.columnIndex="3" GridPane.rowIndex="1"
+              onMouseClicked="#showLowStockDetails" style="-fx-cursor: hand;">
+            <Label text="LOW STOCK ≤5 (CLICK)" styleClass="stat-card-title"/>
+            <Label fx:id="lowStockCountLabel" text="0" styleClass="stat-card-value" style="-fx-text-fill: #D97706;"/>
+        </VBox>
+    </GridPane>
+
+    <!-- Impact & Sustainability Tip Row -->
+    <HBox spacing="14">
+        <VBox styleClass="impact-card" spacing="8" HBox.hgrow="ALWAYS">
+            <HBox alignment="CENTER_LEFT" spacing="8">
+                <Label text="🌱 FOOD WASTE IMPACT" style="-fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #164B37;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="utilizationLabel" text="Utilization: 0%"
+                       style="-fx-font-weight: bold; -fx-font-size: 13px; -fx-text-fill: #237D50;"/>
+            </HBox>
+            <Label fx:id="impactValueLabel" text="0 Units of Food Utilized"
+                   style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #164B37;"/>
+            <ProgressBar fx:id="utilizationProgress" progress="0" maxWidth="Infinity"/>
+            <Label text="Total quantity of food successfully marked as Used."
+                   style="-fx-font-size: 12px; -fx-text-fill: #2E4439;"/>
+        </VBox>
+
+        <VBox styleClass="card" spacing="8" prefWidth="320" maxWidth="340">
+            <Label text="💡 FOOD SAVING TIP" style="-fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #164B37;"/>
+            <Label text="Store food properly, prioritize items expiring within 7 days, and donate surplus food before it spoils."
+                   wrapText="true" style="-fx-font-size: 13px; -fx-text-fill: #4A6055;"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Label fx:id="todayExpiryBannerLabel" text="Expires Today: 0"
+                   onMouseClicked="#showTodayExpiryDetails"
+                   styleClass="alert-banner-amber" maxWidth="Infinity"/>
+        </VBox>
+    </HBox>
+
+    <!-- Recent Food Items Table -->
+    <VBox styleClass="card" spacing="10" VBox.vgrow="ALWAYS">
+        <Label text="Recent Food Items" styleClass="section-heading"/>
+        <TableView fx:id="recentTable" prefHeight="220">
+            <columns>
+                <TableColumn fx:id="colId" text="Food ID" prefWidth="100"/>
+                <TableColumn fx:id="colName" text="Food Name" prefWidth="190"/>
+                <TableColumn fx:id="colCategory" text="Category" prefWidth="140"/>
+                <TableColumn fx:id="colQuantity" text="Quantity" prefWidth="100"/>
+                <TableColumn fx:id="colExpiry" text="Expiry Date" prefWidth="140"/>
+                <TableColumn fx:id="colStatus" text="Status" prefWidth="120"/>
+            </columns>
+            <placeholder>
+                <Label text="No food items found in inventory."/>
+            </placeholder>
+        </TableView>
+    </VBox>
+
+</VBox>

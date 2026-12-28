@@ -1,0 +1,86 @@
+/* ==========================================================================
+   Smart Food Waste Reducer - Dark Eco Theme Overrides
+   ========================================================================== */
+
+.root {
+    -fx-text-fill: #E6F2EC;
+    -fx-background-color: #0F1A15;
+}
+
+.top-header {
+    -fx-background-color: #15241D;
+    -fx-border-color: #243A2F;
+}
+
+.page-title, .section-heading, .stat-card-value {
+    -fx-text-fill: #E6F2EC;
+}
+
+.page-subtitle, .stat-card-title, .form-label {
+    -fx-text-fill: #9BB8A8;
+}
+
+.content-scroll, .content-area {
+    -fx-background-color: #0F1A15;
+    -fx-background: #0F1A15;
+}
+
+.card, .stat-card {
+    -fx-background-color: #172820;
+    -fx-border-color: #263E32;
+}
+
+.impact-card {
+    -fx-background-color: #163326;
+    -fx-border-color: #23573E;
+}
+
+.user-chip {
+    -fx-text-fill: #E6F2EC;
+}
+
+.clock-label {
+    -fx-background-color: #1D3B2C;
+    -fx-text-fill: #8CE0B3;
+}
+
+.form-field, .combo-box, .date-picker > .text-field {
+    -fx-background-color: #101D17;
+    -fx-border-color: #2C483A;
+    -fx-text-fill: #E6F2EC;
+}
+
+.combo-box .list-cell {
+    -fx-text-fill: #E6F2EC;
+    -fx-background-color: #101D17;
+}
+
+.table-view {
+    -fx-background-color: #172820;
+    -fx-border-color: #263E32;
+}
+
+.table-view .table-row-cell {
+    -fx-background-color: #172820;
+    -fx-border-color: transparent transparent #22372D transparent;
+}
+
+.table-view .table-row-cell:odd {
+    -fx-background-color: #1B2F25;
+}
+
+.table-view .table-row-cell:selected {
+    -fx-background-color: #23573E;
+}
+
+.table-view .table-cell {
+    -fx-text-fill: #E6F2EC;
+}
+
+.chart-title, .axis-label, .chart-legend-item {
+    -fx-text-fill: #E6F2EC;
+}
+
+.chart-plot-background {
+    -fx-background-color: #122019;
+}
