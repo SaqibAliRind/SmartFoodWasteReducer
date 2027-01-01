@@ -51,5 +51,8 @@ public final class AlertHelper {
         if (owner != null && owner.isShowing()) {
             alert.initOwner(owner);
         }
+        if (alert.getDialogPane() != null && alert.getDialogPane().getScene() != null) {
+            SceneManager.applyStylesheet(alert.getDialogPane().getScene());
+        }
     }
 }

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.smartfoodwaste.ui.controller.ReportsController"
+      spacing="16">
+    <padding><Insets top="4" right="4" bottom="4" left="4"/></padding>
+
+    <VBox styleClass="card-panel" spacing="14">
+        <VBox spacing="2">
+            <Label text="PDF &amp; CSV Report Center" styleClass="card-title"/>
+            <Label text="Generate role-authorized PDF reports or RFC-4180 CSV exports to a chosen location." styleClass="card-subtitle"/>
+        </VBox>
+
+        <GridPane hgap="14" vgap="12">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="40"/>
+                <ColumnConstraints percentWidth="30"/>
+                <ColumnConstraints percentWidth="30"/>
+            </columnConstraints>
+
+            <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                <Label text="Report Type *" styleClass="field-label"/>
+                <ComboBox fx:id="reportTypeCombo" maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                <Label text="Date Range Preset" styleClass="field-label"/>
+                <ComboBox fx:id="datePresetCombo" maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox spacing="4" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                <Label text="Custom Start / End Date" styleClass="field-label"/>
+                <HBox spacing="8">
+                    <DatePicker fx:id="startDatePicker" HBox.hgrow="ALWAYS"/>
+                    <DatePicker fx:id="endDatePicker" HBox.hgrow="ALWAYS"/>
+                </HBox>
+            </VBox>
+        </GridPane>
+
+        <HBox spacing="10">
+            <Button text="Preview Summary" onAction="#handlePreview" styleClass="btn-secondary"/>
+            <Button text="Generate PDF Report" onAction="#handleGeneratePdf" styleClass="btn-primary"/>
+            <Button text="Export CSV Dataset" onAction="#handleExportCsv" styleClass="btn-secondary"/>
+        </HBox>
+    </VBox>
+
+    <VBox styleClass="card-panel" spacing="8" VBox.vgrow="ALWAYS">
+        <Label text="Report Summary Preview" styleClass="card-title"/>
+        <TextArea fx:id="previewArea" editable="false" wrapText="true" prefHeight="280" VBox.vgrow="ALWAYS"/>
+    </VBox>
+</VBox>

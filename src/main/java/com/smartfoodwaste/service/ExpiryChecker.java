@@ -1,70 +1,78 @@
-
 package com.smartfoodwaste.service;
 
-import com.smartfoodwaste.database.MongoDBConnection;
-import com.mongodb.client.MongoCollection;
-import org.bson.Document;
+import com.smartfoodwaste.model.ExpiryStatus;
+import com.smartfoodwaste.model.FoodItem;
+
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 
+/**
+ * Four-tier food expiry calculator using LocalDate and ChronoUnit.
+ */
+public final class ExpiryChecker {
 
-public class ExpiryChecker {
-
-    private MongoDBConnection connection;
-    private MongoCollection<Document> foodCollection;
-
-    public ExpiryChecker() {
-
-        connection = new MongoDBConnection();
-
-        foodCollection = connection.getDatabase()
-                .getCollection("FoodItems");
+    private ExpiryChecker() {
     }
 
-    // Check Food Expiry
-    public void checkExpiry() {
+    public static long getDaysRemaining(FoodItem food) {
+        return getDaysRemaining(food != null ? food.getExpiryLocalDate() : null, LocalDate.now());
+    }
 
-        LocalDate today = LocalDate.now();
-
-        System.out.println("\n===== FOOD EXPIRY REPORT =====");
-
-        for (Document food : foodCollection.find()) {
-
-            String expiryDate = food.getString("expiryDate");
-
-            LocalDate expiry = LocalDate.parse(expiryDate);
-
-            long daysLeft = ChronoUnit.DAYS.between(today, expiry);
-
-            String name = food.getString("name");
-
-            System.out.println("\nFood Name: " + name);
-            System.out.println("Expiry Date: " + expiryDate);
-
-            if (daysLeft < 0) {
-
-                System.out.println("Status: EXPIRED!");
-
-            } else if (daysLeft == 0) {
-
-                System.out.println("Warning: Expires Today!");
-
-            } else if (daysLeft <= 3) {
-
-                System.out.println("Warning: Expires Soon!");
-                System.out.println("Days Left: " + daysLeft);
-
-            } else {
-
-                System.out.println("Status: Safe to Use");
-                System.out.println("Days Left: " + daysLeft);
-            }
+    public static long getDaysRemaining(LocalDate expiryDate, LocalDate today) {
+        if (expiryDate == null || today == null) {
+            return Long.MAX_VALUE;
         }
+        return ChronoUnit.DAYS.between(today, expiryDate);
     }
 
-    // Close Connection
-    public void closeConnection() {
+    public static ExpiryStatus getExpiryStatus(FoodItem food) {
+        return getExpiryStatus(food != null ? food.getExpiryLocalDate() : null, LocalDate.now());
+    }
 
-        connection.closeConnection();
+    public static ExpiryStatus getExpiryStatus(LocalDate expiryDate, LocalDate today) {
+        long days = getDaysRemaining(expiryDate, today);
+        if (days < 0) {
+            return ExpiryStatus.EXPIRED;
+        }
+        if (days <= 2) {
+            return ExpiryStatus.URGENT;
+        }
+        if (days <= 7) {
+            return ExpiryStatus.EXPIRING_SOON;
+        }
+        return ExpiryStatus.FRESH;
+    }
+
+    public static String getExpiryLabel(FoodItem food) {
+        return getExpiryLabel(food != null ? food.getExpiryLocalDate() : null, LocalDate.now());
+    }
+
+    public static String getExpiryLabel(LocalDate expiryDate, LocalDate today) {
+        long days = getDaysRemaining(expiryDate, today);
+        if (days < 0) {
+            return "Expired";
+        }
+        if (days == 0) {
+            return "Expires Today";
+        }
+        if (days <= 2) {
+            return "Urgent";
+        }
+        if (days <= 7) {
+            return "Expiring Soon";
+        }
+        return "Fresh";
+    }
+
+    public static boolean isExpired(FoodItem food) {
+        return getExpiryStatus(food) == ExpiryStatus.EXPIRED;
+    }
+
+    public static boolean isUrgent(FoodItem food) {
+        return getExpiryStatus(food) == ExpiryStatus.URGENT;
+    }
+
+    public static boolean isExpiringSoon(FoodItem food) {
+        return getExpiryStatus(food) == ExpiryStatus.EXPIRING_SOON;
     }
 }

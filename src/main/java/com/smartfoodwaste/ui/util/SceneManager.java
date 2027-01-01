@@ -93,7 +93,11 @@ public final class SceneManager {
     }
 
     public static boolean toggleDarkMode() {
-        darkMode = !darkMode;
+        return setDarkMode(!darkMode);
+    }
+
+    public static boolean setDarkMode(boolean enabled) {
+        darkMode = enabled;
         if (primaryStage != null && primaryStage.getScene() != null) {
             applyStylesheet(primaryStage.getScene());
         }

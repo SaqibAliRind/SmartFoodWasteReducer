@@ -2,7 +2,11 @@ package com.smartfoodwaste.ui.controller;
 
 import com.smartfoodwaste.main.UserSession;
 import com.smartfoodwaste.manager.FoodManager;
+import com.smartfoodwaste.model.ExpiryStatus;
+import com.smartfoodwaste.model.FoodCondition;
+import com.smartfoodwaste.model.FoodConstants;
 import com.smartfoodwaste.model.FoodItem;
+import com.smartfoodwaste.service.ExpiryChecker;
 import com.smartfoodwaste.ui.util.AlertHelper;
 import com.smartfoodwaste.ui.util.AnimationHelper;
 import com.smartfoodwaste.ui.util.CsvExporter;
@@ -26,9 +30,11 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.GridPane;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -37,7 +43,10 @@ import java.util.Optional;
 public class FoodInventoryController {
 
     @FXML private TextField searchField;
-    @FXML private ComboBox<String> statusFilterCombo;
+    @FXML private ComboBox<String> categoryFilterCombo;
+    @FXML private ComboBox<String> expiryFilterCombo;
+    @FXML private ComboBox<String> storageFilterCombo;
+    @FXML private Label scopeHintLabel;
     @FXML private Button updateButton;
     @FXML private Button deleteButton;
     @FXML private Label countLabel;
@@ -47,31 +56,63 @@ public class FoodInventoryController {
     @FXML private TableColumn<FoodItem, String> colName;
     @FXML private TableColumn<FoodItem, String> colCategory;
     @FXML private TableColumn<FoodItem, Number> colQuantity;
+    @FXML private TableColumn<FoodItem, String> colUnit;
     @FXML private TableColumn<FoodItem, String> colExpiry;
-    @FXML private TableColumn<FoodItem, String> colStatus;
+    @FXML private TableColumn<FoodItem, String> colStorage;
+    @FXML private TableColumn<FoodItem, String> colCondition;
+    @FXML private TableColumn<FoodItem, String> colPrice;
+    @FXML private TableColumn<FoodItem, String> colExpiryStatus;
+    @FXML private TableColumn<FoodItem, String> colOwner;
 
     private final ObservableList<FoodItem> masterData = FXCollections.observableArrayList();
     private FilteredList<FoodItem> filteredData;
 
     @FXML
     public void initialize() {
+        if (!UserSession.isLoggedIn() || UserSession.isFoodDonor()) {
+            AlertHelper.showError("Access Denied", "Food Donors cannot access Food Inventory.");
+            return;
+        }
+
         boolean admin = UserSession.isAdmin();
-        updateButton.setVisible(admin);
-        updateButton.setManaged(admin);
-        updateButton.setDisable(!admin);
-        deleteButton.setVisible(admin);
-        deleteButton.setManaged(admin);
-        deleteButton.setDisable(!admin);
+        colOwner.setVisible(admin);
+        scopeHintLabel.setText(admin
+                ? "Administrator View: Global Food Inventory"
+                : "Personal Inventory (" + UserSession.getCurrentUser().getUsername() + ")");
 
-        statusFilterCombo.setItems(FXCollections.observableArrayList("All", "Available", "Used", "Wasted"));
-        statusFilterCombo.setValue("All");
+        List<String> categories = new ArrayList<>();
+        categories.add("All Categories");
+        categories.addAll(FoodConstants.CATEGORIES);
+        categoryFilterCombo.setItems(FXCollections.observableArrayList(categories));
+        categoryFilterCombo.setValue("All Categories");
 
-        colId.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getId()));
+        expiryFilterCombo.setItems(FXCollections.observableArrayList(
+                "All Expiry", "Fresh", "Expiring Soon", "Urgent", "Expired"
+        ));
+        expiryFilterCombo.setValue("All Expiry");
+
+        List<String> storages = new ArrayList<>();
+        storages.add("All Storage");
+        storages.addAll(FoodConstants.STORAGE_LOCATIONS);
+        storageFilterCombo.setItems(FXCollections.observableArrayList(storages));
+        storageFilterCombo.setValue("All Storage");
+
+        colId.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getFoodId()));
         colName.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getName()));
         colCategory.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getCategory()));
         colQuantity.setCellValueFactory(c -> new SimpleIntegerProperty(c.getValue().getQuantity()));
+        colUnit.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getUnit()));
         colExpiry.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getExpiryDate()));
-        colStatus.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getStatus()));
+        colStorage.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getStorageLocation()));
+        colCondition.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getFoodCondition().getDisplayName()));
+        colPrice.setCellValueFactory(c -> new SimpleStringProperty(
+                c.getValue().getPurchasePrice() != null ? c.getValue().getPurchasePrice().toPlainString() : "0.00"
+        ));
+        colExpiryStatus.setCellValueFactory(c -> new SimpleStringProperty(ExpiryChecker.getExpiryLabel(c.getValue())));
+        colOwner.setCellValueFactory(c -> {
+            String owner = c.getValue().getOwnerUsername();
+            return new SimpleStringProperty((owner == null || owner.isBlank()) ? "Unassigned (Legacy)" : owner);
+        });
 
         colName.setCellFactory(col -> new TableCell<>() {
             @Override
@@ -88,25 +129,25 @@ public class FoodInventoryController {
             }
         });
 
-        colStatus.setCellFactory(col -> new TableCell<>() {
+        colExpiryStatus.setCellFactory(col -> new TableCell<>() {
             private final Label badge = new Label();
 
             @Override
-            protected void updateItem(String status, boolean empty) {
-                super.updateItem(status, empty);
-                if (empty || status == null) {
+            protected void updateItem(String label, boolean empty) {
+                super.updateItem(label, empty);
+                if (empty || label == null || getTableRow() == null || getTableRow().getItem() == null) {
                     setGraphic(null);
                     setText(null);
                     return;
                 }
-                badge.setText(status);
-                badge.getStyleClass().removeAll("pill-available", "pill-used", "pill-wasted");
-                if ("Available".equalsIgnoreCase(status)) {
-                    badge.getStyleClass().add("pill-available");
-                } else if ("Used".equalsIgnoreCase(status)) {
-                    badge.getStyleClass().add("pill-used");
-                } else {
-                    badge.getStyleClass().add("pill-wasted");
+                ExpiryStatus st = ExpiryChecker.getExpiryStatus(getTableRow().getItem());
+                badge.setText(label);
+                badge.getStyleClass().removeAll("pill-available", "pill-soon", "pill-urgent", "pill-expired");
+                switch (st) {
+                    case FRESH -> badge.getStyleClass().add("pill-available");
+                    case EXPIRING_SOON -> badge.getStyleClass().add("pill-soon");
+                    case URGENT -> badge.getStyleClass().add("pill-urgent");
+                    case EXPIRED -> badge.getStyleClass().add("pill-expired");
                 }
                 setGraphic(badge);
                 setText(null);
@@ -114,8 +155,10 @@ public class FoodInventoryController {
         });
 
         filteredData = new FilteredList<>(masterData, p -> true);
-        searchField.textProperty().addListener((obs, oldVal, newVal) -> applyFilters());
-        statusFilterCombo.valueProperty().addListener((obs, oldVal, newVal) -> applyFilters());
+        searchField.textProperty().addListener((obs, o, n) -> applyFilters());
+        categoryFilterCombo.valueProperty().addListener((obs, o, n) -> applyFilters());
+        expiryFilterCombo.valueProperty().addListener((obs, o, n) -> applyFilters());
+        storageFilterCombo.valueProperty().addListener((obs, o, n) -> applyFilters());
 
         SortedList<FoodItem> sortedData = new SortedList<>(filteredData);
         sortedData.comparatorProperty().bind(foodTable.comparatorProperty());
@@ -144,20 +187,29 @@ public class FoodInventoryController {
 
     private void applyFilters() {
         String query = searchField.getText() == null ? "" : searchField.getText().trim().toLowerCase();
-        String statusFilter = statusFilterCombo.getValue();
+        String catFilter = categoryFilterCombo.getValue();
+        String expFilter = expiryFilterCombo.getValue();
+        String stoFilter = storageFilterCombo.getValue();
 
         filteredData.setPredicate(item -> {
-            boolean matchesStatus = statusFilter == null
-                    || "All".equals(statusFilter)
-                    || (item.getStatus() != null && item.getStatus().equalsIgnoreCase(statusFilter));
-
-            if (!matchesStatus) {
+            if (catFilter != null && !"All Categories".equals(catFilter)
+                    && (item.getCategory() == null || !item.getCategory().equalsIgnoreCase(catFilter))) {
                 return false;
+            }
+            if (stoFilter != null && !"All Storage".equals(stoFilter)
+                    && (item.getStorageLocation() == null || !item.getStorageLocation().equalsIgnoreCase(stoFilter))) {
+                return false;
+            }
+            if (expFilter != null && !"All Expiry".equals(expFilter)) {
+                ExpiryStatus st = ExpiryChecker.getExpiryStatus(item);
+                if (!st.getDisplayName().equalsIgnoreCase(expFilter)) {
+                    return false;
+                }
             }
             if (query.isEmpty()) {
                 return true;
             }
-            return (item.getId() != null && item.getId().toLowerCase().contains(query))
+            return (item.getFoodId() != null && item.getFoodId().toLowerCase().contains(query))
                     || (item.getName() != null && item.getName().toLowerCase().contains(query))
                     || (item.getCategory() != null && item.getCategory().toLowerCase().contains(query));
         });
@@ -167,13 +219,15 @@ public class FoodInventoryController {
     @FXML
     private void handleClearSearch() {
         searchField.clear();
-        statusFilterCombo.setValue("All");
+        categoryFilterCombo.setValue("All Categories");
+        expiryFilterCombo.setValue("All Expiry");
+        storageFilterCombo.setValue("All Storage");
     }
 
     @FXML
     private void handleUpdateSelected() {
-        if (!UserSession.isAdmin()) {
-            AlertHelper.showError("Access Denied", "Only Admin can edit food items.");
+        if (!UserSession.isLoggedIn() || UserSession.isFoodDonor()) {
+            AlertHelper.showError("Access Denied", "You do not have permission to edit food items.");
             return;
         }
         FoodItem selected = foodTable.getSelectionModel().getSelectedItem();
@@ -184,7 +238,7 @@ public class FoodInventoryController {
 
         Dialog<FoodItem> dialog = new Dialog<>();
         dialog.setTitle("Edit Food Item");
-        dialog.setHeaderText("Editing Food ID: " + selected.getId());
+        dialog.setHeaderText("Editing Food ID: " + selected.getFoodId() + " (ID & Owner are locked)");
         if (SceneManager.getPrimaryStage() != null) {
             dialog.initOwner(SceneManager.getPrimaryStage());
         }
@@ -194,30 +248,41 @@ public class FoodInventoryController {
 
         GridPane grid = new GridPane();
         grid.setHgap(12);
-        grid.setVgap(12);
+        grid.setVgap(10);
         grid.setPadding(new Insets(16));
 
         TextField nameField = new TextField(selected.getName());
-        TextField categoryField = new TextField(selected.getCategory());
+        ComboBox<String> categoryBox = new ComboBox<>(FXCollections.observableArrayList(FoodConstants.CATEGORIES));
+        categoryBox.setValue(selected.getCategory());
         TextField quantityField = new TextField(String.valueOf(selected.getQuantity()));
-        DatePicker expiryPicker = new DatePicker(LocalDate.parse(selected.getExpiryDate()));
-        ComboBox<String> statusBox = new ComboBox<>(FXCollections.observableArrayList("Available", "Used", "Wasted"));
+        ComboBox<String> unitBox = new ComboBox<>(FXCollections.observableArrayList(FoodConstants.UNITS));
+        unitBox.setValue(selected.getUnit());
+        DatePicker purchasePicker = new DatePicker(selected.getPurchaseDate());
+        DatePicker expiryPicker = new DatePicker(selected.getExpiryLocalDate() != null ? selected.getExpiryLocalDate() : LocalDate.now());
+        ComboBox<String> storageBox = new ComboBox<>(FXCollections.observableArrayList(FoodConstants.STORAGE_LOCATIONS));
+        storageBox.setValue(selected.getStorageLocation());
+        ComboBox<FoodCondition> conditionBox = new ComboBox<>(FXCollections.observableArrayList(FoodCondition.values()));
+        conditionBox.setValue(selected.getFoodCondition());
+        TextField priceField = new TextField(selected.getPurchasePrice() != null ? selected.getPurchasePrice().toPlainString() : "0.00");
+        ComboBox<String> statusBox = new ComboBox<>(FXCollections.observableArrayList(FoodConstants.STATUSES));
         statusBox.setValue(selected.getStatus());
         ComboBox<String> iconBox = new ComboBox<>(FoodIconHelper.ICON_OPTIONS);
         iconBox.setValue(FoodIconHelper.matchOptionForIcon(selected.getIcon()));
+        TextArea notesArea = new TextArea(selected.getNotes());
+        notesArea.setPrefRowCount(2);
 
-        grid.add(new Label("Food Name:"), 0, 0);
-        grid.add(nameField, 1, 0);
-        grid.add(new Label("Category:"), 0, 1);
-        grid.add(categoryField, 1, 1);
-        grid.add(new Label("Quantity:"), 0, 2);
-        grid.add(quantityField, 1, 2);
-        grid.add(new Label("Expiry Date:"), 0, 3);
-        grid.add(expiryPicker, 1, 3);
-        grid.add(new Label("Status:"), 0, 4);
-        grid.add(statusBox, 1, 4);
-        grid.add(new Label("Food Icon:"), 0, 5);
-        grid.add(iconBox, 1, 5);
+        grid.add(new Label("Food Name:"), 0, 0);        grid.add(nameField, 1, 0);
+        grid.add(new Label("Category:"), 0, 1);         grid.add(categoryBox, 1, 1);
+        grid.add(new Label("Quantity:"), 0, 2);         grid.add(quantityField, 1, 2);
+        grid.add(new Label("Unit:"), 0, 3);             grid.add(unitBox, 1, 3);
+        grid.add(new Label("Purchase Date:"), 0, 4);    grid.add(purchasePicker, 1, 4);
+        grid.add(new Label("Expiry Date:"), 0, 5);      grid.add(expiryPicker, 1, 5);
+        grid.add(new Label("Storage Location:"), 0, 6); grid.add(storageBox, 1, 6);
+        grid.add(new Label("Condition:"), 0, 7);        grid.add(conditionBox, 1, 7);
+        grid.add(new Label("Purchase Price:"), 0, 8);   grid.add(priceField, 1, 8);
+        grid.add(new Label("Status:"), 0, 9);           grid.add(statusBox, 1, 9);
+        grid.add(new Label("Food Icon:"), 0, 10);       grid.add(iconBox, 1, 10);
+        grid.add(new Label("Notes:"), 0, 11);           grid.add(notesArea, 1, 11);
 
         dialog.getDialogPane().setContent(grid);
 
@@ -225,33 +290,37 @@ public class FoodInventoryController {
             if (btn != saveBtnType) {
                 return null;
             }
-            String name = nameField.getText().trim();
-            String category = categoryField.getText().trim();
-            String qtyText = quantityField.getText().trim();
-            LocalDate exp = expiryPicker.getValue();
-            String status = statusBox.getValue();
-
-            if (name.isEmpty() || category.isEmpty() || qtyText.isEmpty() || exp == null || status == null) {
-                AlertHelper.showWarning("Validation Error", "All fields are required.");
-                return null;
-            }
-            if (name.matches(".*\\d.*") || category.matches(".*\\d.*")) {
-                AlertHelper.showWarning("Validation Error", "Food name and category cannot contain numbers.");
-                return null;
-            }
-            int qty;
             try {
-                qty = Integer.parseInt(qtyText);
-                if (qty <= 0) {
-                    AlertHelper.showWarning("Validation Error", "Quantity must be greater than zero.");
-                    return null;
-                }
-            } catch (NumberFormatException ex) {
-                AlertHelper.showWarning("Validation Error", "Quantity must be a valid whole number.");
+                int qty = Integer.parseInt(quantityField.getText().trim());
+                BigDecimal price = priceField.getText().trim().isEmpty()
+                        ? BigDecimal.ZERO
+                        : new BigDecimal(priceField.getText().trim());
+
+                FoodItem updated = new FoodItem(
+                        selected.getMongoId(),
+                        selected.getFoodId(),
+                        nameField.getText().trim(),
+                        categoryBox.getValue(),
+                        qty,
+                        unitBox.getValue(),
+                        purchasePicker.getValue(),
+                        expiryPicker.getValue() != null ? expiryPicker.getValue().toString() : "",
+                        storageBox.getValue(),
+                        conditionBox.getValue(),
+                        price,
+                        notesArea.getText().trim(),
+                        selected.getOwnerUsername(),
+                        selected.getCreatedAt(),
+                        selected.getUpdatedAt(),
+                        statusBox.getValue(),
+                        FoodIconHelper.extractIconEmoji(iconBox.getValue())
+                );
+                FoodManager.validateFood(updated);
+                return updated;
+            } catch (Exception ex) {
+                AlertHelper.showWarning("Validation Error", ex.getMessage());
                 return null;
             }
-            return new FoodItem(selected.getId(), name, category, qty, exp.toString(), status,
-                    FoodIconHelper.extractIconEmoji(iconBox.getValue()));
         });
 
         Optional<FoodItem> result = dialog.showAndWait();
@@ -276,15 +345,24 @@ public class FoodInventoryController {
 
     @FXML
     private void handleExportCsv() {
-        List<String> headers = List.of("Food ID", "Food Name", "Category", "Quantity", "Expiry Date", "Status");
+        List<String> headers = List.of(
+                "Food ID", "Food Name", "Category", "Quantity", "Unit",
+                "Purchase Date", "Expiry Date", "Storage", "Condition", "Price", "Expiry Status", "Status"
+        );
         List<List<String>> rows = new ArrayList<>();
         for (FoodItem item : foodTable.getItems()) {
             rows.add(List.of(
-                    item.getId(),
+                    item.getFoodId(),
                     item.getName(),
                     item.getCategory(),
                     String.valueOf(item.getQuantity()),
+                    item.getUnit(),
+                    item.getPurchaseDate() != null ? item.getPurchaseDate().toString() : "",
                     item.getExpiryDate(),
+                    item.getStorageLocation(),
+                    item.getFoodCondition().getDisplayName(),
+                    item.getPurchasePrice() != null ? item.getPurchasePrice().toPlainString() : "0.00",
+                    ExpiryChecker.getExpiryLabel(item),
                     item.getStatus()
             ));
         }
@@ -293,8 +371,8 @@ public class FoodInventoryController {
 
     @FXML
     private void handleDeleteSelected() {
-        if (!UserSession.isAdmin()) {
-            AlertHelper.showError("Access Denied", "Only Admin can delete food items.");
+        if (!UserSession.isLoggedIn() || UserSession.isFoodDonor()) {
+            AlertHelper.showError("Access Denied", "Food Donors cannot delete food items.");
             return;
         }
         FoodItem selected = foodTable.getSelectionModel().getSelectedItem();
@@ -305,7 +383,7 @@ public class FoodInventoryController {
 
         boolean confirmed = AlertHelper.showConfirmation(
                 "Confirm Delete",
-                "Are you sure you want to delete \"" + selected.getName() + "\" (ID: " + selected.getId() + ")?"
+                "Are you sure you want to delete \"" + selected.getName() + "\" (ID: " + selected.getFoodId() + ")?"
         );
         if (!confirmed) {
             return;
@@ -314,7 +392,7 @@ public class FoodInventoryController {
         FoodManager manager = null;
         try {
             manager = new FoodManager();
-            manager.deleteFood(selected.getId());
+            manager.deleteFood(selected.getFoodId());
             AlertHelper.showInfo("Deleted", "Food item deleted successfully.");
             loadFoodItems();
         } catch (Exception ex) {

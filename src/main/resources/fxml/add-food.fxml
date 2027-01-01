@@ -4,6 +4,7 @@
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
@@ -16,54 +17,85 @@
       spacing="18"
       alignment="TOP_CENTER">
 
-    <VBox styleClass="card" spacing="20" maxWidth="760">
+    <VBox styleClass="card" spacing="18" maxWidth="820">
         <VBox spacing="4">
             <Label text="Add New Food Item" styleClass="section-heading"/>
-            <Label text="Enter food details below. Food ID must be unique and contain no spaces."
-                   styleClass="page-subtitle"/>
+            <Label text="Food ID and ownership are assigned automatically. Fill in storage, pricing, and expiry details."
+                   styleClass="page-subtitle" wrapText="true"/>
         </VBox>
 
-        <GridPane hgap="16" vgap="14">
+        <GridPane hgap="16" vgap="12">
             <columnConstraints>
                 <ColumnConstraints percentWidth="50"/>
                 <ColumnConstraints percentWidth="50"/>
             </columnConstraints>
 
-            <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="0">
-                <Label text="Food ID *" styleClass="form-label"/>
-                <TextField fx:id="idField" promptText="e.g. F101" styleClass="form-field"/>
+            <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                <Label text="Food ID (Auto-generated)" styleClass="form-label"/>
+                <TextField fx:id="idField" editable="false" promptText="FOOD-XXXX" styleClass="form-field"/>
             </VBox>
 
-            <VBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="0">
+            <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="0">
                 <Label text="Food Name *" styleClass="form-label"/>
-                <TextField fx:id="nameField" promptText="e.g. Rice, Milk, Apples" styleClass="form-field"/>
+                <TextField fx:id="nameField" promptText="e.g. Fresh Tomatoes, Milk" styleClass="form-field"/>
             </VBox>
 
-            <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="1">
+            <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="1">
                 <Label text="Category *" styleClass="form-label"/>
-                <TextField fx:id="categoryField" promptText="e.g. Grains, Dairy, Produce" styleClass="form-field"/>
+                <ComboBox fx:id="categoryCombo" maxWidth="Infinity"/>
             </VBox>
 
-            <VBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="1">
+            <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                <Label text="Storage Location *" styleClass="form-label"/>
+                <ComboBox fx:id="storageCombo" maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="2">
                 <Label text="Quantity *" styleClass="form-label"/>
                 <TextField fx:id="quantityField" promptText="Positive whole number" styleClass="form-field"/>
             </VBox>
 
-            <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="2">
-                <Label text="Expiry Date (YYYY-MM-DD) *" styleClass="form-label"/>
-                <DatePicker fx:id="expiryPicker" promptText="Select expiry date" maxWidth="Infinity"/>
+            <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                <Label text="Unit *" styleClass="form-label"/>
+                <ComboBox fx:id="unitCombo" maxWidth="Infinity"/>
             </VBox>
 
-            <VBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="2">
+            <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="3">
+                <Label text="Purchase Date *" styleClass="form-label"/>
+                <DatePicker fx:id="purchasePicker" maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                <Label text="Expiry Date *" styleClass="form-label"/>
+                <DatePicker fx:id="expiryPicker" maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="4">
+                <Label text="Food Condition *" styleClass="form-label"/>
+                <ComboBox fx:id="conditionCombo" maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="4">
+                <Label text="Purchase Price" styleClass="form-label"/>
+                <TextField fx:id="priceField" promptText="0.00" styleClass="form-field"/>
+            </VBox>
+
+            <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="5">
                 <Label text="Status *" styleClass="form-label"/>
                 <ComboBox fx:id="statusCombo" maxWidth="Infinity"/>
             </VBox>
 
-            <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="3">
+            <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="5">
                 <Label text="Food Icon" styleClass="form-label"/>
                 <ComboBox fx:id="iconCombo" maxWidth="Infinity"/>
             </VBox>
         </GridPane>
+
+        <VBox spacing="5">
+            <Label text="Additional Notes" styleClass="form-label"/>
+            <TextArea fx:id="notesArea" promptText="Optional storage or brand notes..." prefRowCount="2"
+                      wrapText="true" styleClass="form-field"/>
+        </VBox>
 
         <Label fx:id="feedbackLabel" visible="false" managed="false" wrapText="true"/>
 

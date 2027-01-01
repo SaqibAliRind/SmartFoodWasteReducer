@@ -13,40 +13,54 @@
 <VBox xmlns="http://javafx.com/javafx/21"
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.smartfoodwaste.ui.controller.FoodInventoryController"
-      spacing="16">
+      spacing="14">
 
-    <!-- Search & Action Toolbar -->
-    <HBox styleClass="card" spacing="12" alignment="CENTER_LEFT">
-        <TextField fx:id="searchField" promptText="Search by Food ID, Name, or Category..."
-                   styleClass="form-field" prefWidth="300"/>
-        <ComboBox fx:id="statusFilterCombo" prefWidth="140"/>
-        <Button text="Clear" onAction="#handleClearSearch" styleClass="btn-outline"/>
-        <Region HBox.hgrow="ALWAYS"/>
-        <Button fx:id="updateButton" text="Edit / Update" onAction="#handleUpdateSelected" styleClass="btn-secondary"/>
-        <Button fx:id="deleteButton" text="Delete" onAction="#handleDeleteSelected" styleClass="btn-danger"/>
-        <Button text="Export CSV" onAction="#handleExportCsv" styleClass="btn-outline"/>
-        <Button text="Refresh" onAction="#loadFoodItems" styleClass="btn-primary"/>
-    </HBox>
+    <!-- Search, Filters & Action Toolbar -->
+    <VBox styleClass="card" spacing="10">
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <TextField fx:id="searchField" promptText="Search by Food ID or Name..."
+                       styleClass="form-field" prefWidth="230"/>
+            <ComboBox fx:id="categoryFilterCombo" prefWidth="145"/>
+            <ComboBox fx:id="expiryFilterCombo" prefWidth="150"/>
+            <ComboBox fx:id="storageFilterCombo" prefWidth="145"/>
+            <Button text="Clear" onAction="#handleClearSearch" styleClass="btn-outline"/>
+            <Region HBox.hgrow="ALWAYS"/>
+        </HBox>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label fx:id="scopeHintLabel" text="Showing your personal food inventory" styleClass="page-subtitle"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="updateButton" text="Edit / Update" onAction="#handleUpdateSelected" styleClass="btn-secondary"/>
+            <Button fx:id="deleteButton" text="Delete" onAction="#handleDeleteSelected" styleClass="btn-danger"/>
+            <Button text="Export CSV" onAction="#handleExportCsv" styleClass="btn-outline"/>
+            <Button text="↻ Refresh" onAction="#loadFoodItems" styleClass="btn-primary"/>
+        </HBox>
+    </VBox>
 
     <!-- Inventory Table -->
     <VBox styleClass="card" spacing="10" VBox.vgrow="ALWAYS">
         <HBox alignment="CENTER_LEFT" spacing="10">
             <Label text="Food Inventory Records" styleClass="section-heading"/>
             <Region HBox.hgrow="ALWAYS"/>
-            <Label fx:id="countLabel" text="0 items" styleClass="page-subtitle"/>
+            <Label fx:id="countLabel" text="0 item(s)" styleClass="page-subtitle"/>
         </HBox>
 
-        <TableView fx:id="foodTable" VBox.vgrow="ALWAYS" prefHeight="460">
+        <TableView fx:id="foodTable" VBox.vgrow="ALWAYS" prefHeight="430">
             <columnResizePolicy>
                 <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
             </columnResizePolicy>
             <columns>
-                <TableColumn fx:id="colId" text="Food ID" prefWidth="110"/>
-                <TableColumn fx:id="colName" text="Food Name" prefWidth="210"/>
-                <TableColumn fx:id="colCategory" text="Category" prefWidth="150"/>
-                <TableColumn fx:id="colQuantity" text="Quantity" prefWidth="100"/>
-                <TableColumn fx:id="colExpiry" text="Expiry Date" prefWidth="140"/>
-                <TableColumn fx:id="colStatus" text="Status" prefWidth="130"/>
+                <TableColumn fx:id="colId" text="Food ID" prefWidth="88"/>
+                <TableColumn fx:id="colName" text="Food Name" prefWidth="155"/>
+                <TableColumn fx:id="colCategory" text="Category" prefWidth="95"/>
+                <TableColumn fx:id="colQuantity" text="Qty" prefWidth="55"/>
+                <TableColumn fx:id="colUnit" text="Unit" prefWidth="85"/>
+                <TableColumn fx:id="colExpiry" text="Expiry Date" prefWidth="95"/>
+                <TableColumn fx:id="colStorage" text="Storage" prefWidth="95"/>
+                <TableColumn fx:id="colCondition" text="Condition" prefWidth="90"/>
+                <TableColumn fx:id="colPrice" text="Price" prefWidth="65"/>
+                <TableColumn fx:id="colExpiryStatus" text="Expiry Status" prefWidth="108"/>
+                <TableColumn fx:id="colOwner" text="Owner" prefWidth="90"/>
             </columns>
             <placeholder>
                 <Label text="No matching food records found."/>

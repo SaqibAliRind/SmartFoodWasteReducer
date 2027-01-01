@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.smartfoodwaste.ui.controller.DonorDashboardController"
+      spacing="18">
+
+    <!-- Donor Hero Banner -->
+    <HBox styleClass="hero-banner" alignment="CENTER_LEFT" spacing="20">
+        <VBox spacing="6" HBox.hgrow="ALWAYS">
+            <Label fx:id="heroDateLabel" text="Donor Portal"
+                   style="-fx-text-fill: #86EFAC; -fx-font-size: 11.5px; -fx-font-weight: bold;"/>
+            <Label fx:id="welcomeTitleLabel" text="Food Donor Dashboard" styleClass="hero-title"/>
+            <Label text="Share surplus edible food with communities and track your donation activity."
+                   styleClass="hero-subtitle" wrapText="true" minHeight="-Infinity"/>
+            <HBox spacing="10" style="-fx-padding: 6 0 0 0;">
+                <Button text="+ Register Donation" onAction="#handleAddDonation" styleClass="hero-cta-btn"/>
+            </HBox>
+        </VBox>
+        <StackPane fx:id="heroEmblemBox" prefWidth="200" prefHeight="104" maxWidth="210" maxHeight="104"
+                   style="-fx-background-color: rgba(255,255,255,0.10); -fx-background-radius: 18; -fx-border-color: rgba(134,239,172,0.28); -fx-border-radius: 18; -fx-padding: 10 14 10 14;">
+            <VBox alignment="CENTER" spacing="4">
+                <Label text="🤝" style="-fx-font-size: 26px;"/>
+                <Label text="Food Donor" style="-fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-font-size: 12.5px;"/>
+                <Label text="Community Impact" style="-fx-text-fill: #86EFAC; -fx-font-size: 11px;"/>
+            </VBox>
+        </StackPane>
+    </HBox>
+
+    <!-- Honest Phase-Aware Donor KPI Cards -->
+    <GridPane hgap="14" vgap="14">
+        <columnConstraints>
+            <ColumnConstraints percentWidth="20"/>
+            <ColumnConstraints percentWidth="20"/>
+            <ColumnConstraints percentWidth="20"/>
+            <ColumnConstraints percentWidth="20"/>
+            <ColumnConstraints percentWidth="20"/>
+        </columnConstraints>
+
+        <VBox fx:id="cardListings" styleClass="kpi-card, stat-card-green" spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="0">
+            <Label text="MY DONATION LISTINGS" styleClass="stat-card-title" wrapText="true"/>
+            <Label fx:id="listingsCountLabel" text="0" styleClass="stat-card-value"/>
+        </VBox>
+
+        <VBox fx:id="cardAvailable" styleClass="kpi-card, stat-card-green" spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="0">
+            <Label text="AVAILABLE DONATIONS" styleClass="stat-card-title" wrapText="true"/>
+            <Label fx:id="availableCountLabel" text="0" styleClass="stat-card-value"/>
+        </VBox>
+
+        <VBox fx:id="cardPending" styleClass="kpi-card, stat-card-amber" spacing="6" GridPane.columnIndex="2" GridPane.rowIndex="0">
+            <Label text="PENDING REQUESTS" styleClass="stat-card-title" wrapText="true"/>
+            <Label fx:id="pendingCountLabel" text="0" styleClass="stat-card-value" style="-fx-text-fill: #F59E0B;"/>
+        </VBox>
+
+        <VBox fx:id="cardAccepted" styleClass="kpi-card, stat-card-blue" spacing="6" GridPane.columnIndex="3" GridPane.rowIndex="0">
+            <Label text="ACCEPTED DONATIONS" styleClass="stat-card-title" wrapText="true"/>
+            <Label fx:id="acceptedCountLabel" text="0" styleClass="stat-card-value" style="-fx-text-fill: #2563EB;"/>
+        </VBox>
+
+        <VBox fx:id="cardCompleted" styleClass="kpi-card, stat-card-green" spacing="6" GridPane.columnIndex="4" GridPane.rowIndex="0">
+            <Label text="COMPLETED DONATIONS" styleClass="stat-card-title" wrapText="true"/>
+            <Label fx:id="completedCountLabel" text="0" styleClass="stat-card-value" style="-fx-text-fill: #16A34A;"/>
+        </VBox>
+    </GridPane>
+
+    <!-- Donor Info & Quick Actions -->
+    <HBox spacing="14">
+        <VBox styleClass="card" spacing="10" HBox.hgrow="ALWAYS">
+            <Label text="Donor Impact &amp; Workflow" styleClass="section-heading"/>
+            <Label fx:id="totalDonatedQtyLabel" text="Total Completed Donated Quantity: 0 units"
+                   style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #16A34A;"/>
+            <Label text="All donation listings reserve inventory automatically and deduct stock only upon completion."
+                   wrapText="true" styleClass="page-subtitle"/>
+            <Label text="Use My Donations to publish surplus items and Donation History to accept, reject, or complete pickups."
+                   wrapText="true" styleClass="impact-desc"/>
+        </VBox>
+
+        <VBox styleClass="card" spacing="10" prefWidth="280" minWidth="250">
+            <Label text="⚡ Quick Actions" styleClass="section-heading"/>
+            <Button text="+  Register Surplus Donation" onAction="#handleAddDonation" styleClass="quick-action-btn"/>
+            <Button text="📜  Donation History" onAction="#handleDonationHistory" styleClass="quick-action-btn-soft"/>
+            <Button text="⚙  Account Settings" onAction="#handleSettings" styleClass="quick-action-btn-soft"/>
+        </VBox>
+    </HBox>
+
+</VBox>

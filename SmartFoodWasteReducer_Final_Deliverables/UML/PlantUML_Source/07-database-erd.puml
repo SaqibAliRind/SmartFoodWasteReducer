@@ -1,0 +1,76 @@
+@startuml
+entity "Users" as U {
+  * username : String
+  * email : String
+  --
+  fullName : String
+  phone : String
+  passwordHash : String
+  passwordSalt : String
+  role : String
+  accountStatus : String
+}
+entity "FoodItems" as F {
+  * foodId : String
+  --
+  name : String
+  category : String
+  quantity : int
+  reservedQuantity : int
+  unit : String
+  expiryDate : String
+  purchasePrice : double
+  ownerUsername : String
+  status : String
+}
+entity "Donations" as D {
+  * donationId : String
+  --
+  foodItemId : String
+  donorUsername : String
+  requestedBy : String
+  donationQuantity : int
+  pickupLocation : String
+  status : String
+}
+entity "WasteRecords" as W {
+  * wasteId : String
+  --
+  foodItemId : String
+  ownerUsername : String
+  wastedQuantity : int
+  wasteReason : String
+  estimatedLoss : double
+}
+entity "ShoppingLists" as S {
+  * listId : String
+  --
+  ownerUsername : String
+  items : Array<Item>
+}
+entity "UserSettings" as US {
+  * ownerUsername : String
+  --
+  darkTheme : boolean
+  notificationsEnabled : boolean
+  dateFormat : String
+}
+entity "Recipes" as R {
+  * recipeId : String
+  --
+  recipeName : String
+  ingredients : Array
+}
+entity "counters" as C {
+  * _id : String
+  --
+  seq : long
+}
+U ||--o{ F : "owns (ownerUsername)"
+U ||--o{ D : "donates / requests"
+F ||--o{ D : "referenced by (foodItemId)"
+U ||--o{ W : "records (ownerUsername)"
+F ||--o{ W : "referenced by (foodItemId)"
+U ||--|| S : "owns (ownerUsername)"
+U ||--|| US : "configures (ownerUsername)"
+@enduml

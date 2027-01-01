@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.smartfoodwaste.ui.controller.ShoppingListController"
+      spacing="16">
+    <padding><Insets top="4" right="4" bottom="4" left="4"/></padding>
+
+    <!-- KPI SUMMARY STRIP -->
+    <HBox spacing="12">
+        <VBox styleClass="kpi-card" HBox.hgrow="ALWAYS">
+            <Label text="TOTAL ITEMS" styleClass="kpi-title"/>
+            <Label fx:id="totalItemsLabel" text="0" styleClass="kpi-value"/>
+        </VBox>
+        <VBox styleClass="kpi-card" HBox.hgrow="ALWAYS">
+            <Label text="PENDING ITEMS" styleClass="kpi-title"/>
+            <Label fx:id="pendingItemsLabel" text="0" styleClass="kpi-value"/>
+        </VBox>
+        <VBox styleClass="kpi-card" HBox.hgrow="ALWAYS">
+            <Label text="PURCHASED ITEMS" styleClass="kpi-title"/>
+            <Label fx:id="purchasedItemsLabel" text="0" styleClass="kpi-value"/>
+        </VBox>
+    </HBox>
+
+    <!-- ADD MANUAL ITEM BAR -->
+    <VBox fx:id="addBarCard" styleClass="card-panel" spacing="10">
+        <Label text="Add Shopping Item" styleClass="card-title"/>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <TextField fx:id="ingredientNameField" promptText="Ingredient name (e.g. Tomato)" HBox.hgrow="ALWAYS" styleClass="text-input"/>
+            <TextField fx:id="quantityField" promptText="Qty (e.g. 2)" prefWidth="110" styleClass="text-input"/>
+            <ComboBox fx:id="unitCombo" prefWidth="130"/>
+            <Button text="+ Add Item" onAction="#handleAddManualItem" styleClass="btn-primary"/>
+        </HBox>
+    </VBox>
+
+    <!-- SHOPPING LIST TABLE -->
+    <VBox styleClass="card-panel" spacing="12" VBox.vgrow="ALWAYS">
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <VBox spacing="2">
+                <Label text="My Shopping List" styleClass="card-title"/>
+                <Label text="Manage manual entries and missing recipe ingredients persisted in MongoDB." styleClass="card-subtitle"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <ComboBox fx:id="statusFilterCombo" prefWidth="140"/>
+            <Button text="Clear Purchased" onAction="#handleClearPurchased" styleClass="btn-secondary"/>
+            <Button text="Refresh" onAction="#handleRefresh" styleClass="btn-secondary"/>
+        </HBox>
+
+        <TableView fx:id="shoppingTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colName" text="Ingredient" prefWidth="200"/>
+                <TableColumn fx:id="colQty" text="Quantity" prefWidth="90"/>
+                <TableColumn fx:id="colUnit" text="Unit" prefWidth="95"/>
+                <TableColumn fx:id="colSource" text="Source Recipe" prefWidth="120"/>
+                <TableColumn fx:id="colStatus" text="Status" prefWidth="110"/>
+                <TableColumn fx:id="colActions" text="Actions" prefWidth="270"/>
+            </columns>
+        </TableView>
+    </VBox>
+
+</VBox>

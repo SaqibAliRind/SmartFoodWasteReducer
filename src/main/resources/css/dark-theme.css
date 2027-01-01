@@ -3,150 +3,216 @@
    ========================================================================== */
 
 .root {
-    -fx-text-fill: #E6F2EC;
-    -fx-background-color: #0F1A15;
+    -fx-text-fill: #F1F5F9;
+    -fx-background-color: #0B1610;
 }
 
 .top-header {
-    -fx-background-color: #15241D;
-    -fx-border-color: #243A2F;
+    -fx-background-color: #112219;
+    -fx-border-color: #1E382A;
 }
 
 .page-title, .section-heading, .stat-card-value {
-    -fx-text-fill: #E6F2EC;
+    -fx-text-fill: #F1F5F9;
 }
 
 .page-subtitle, .stat-card-title, .form-label, .tip-desc {
-    -fx-text-fill: #A7C4B5;
+    -fx-text-fill: #94A3B8;
 }
 
 .content-scroll, .content-area {
-    -fx-background-color: #0F1A15;
-    -fx-background: #0F1A15;
+    -fx-background-color: #0B1610;
+    -fx-background: #0B1610;
 }
 
-.card, .stat-card {
-    -fx-background-color: #172820;
-    -fx-border-color: #263E32;
+.card, .card-panel, .stat-card, .kpi-card, .popover-card {
+    -fx-background-color: #13261C;
+    -fx-border-color: #1E3A2B;
+}
+
+.card-title, .kpi-value, .body-text {
+    -fx-text-fill: #F1F5F9;
+}
+
+.card-subtitle, .kpi-title, .field-label {
+    -fx-text-fill: #94A3B8;
+}
+
+.suggestion-idea-label {
+    -fx-text-fill: #4ADE80;
+}
+
+.badge-info {
+    -fx-background-color: #163324;
+    -fx-text-fill: #86EFAC;
+}
+
+.badge-warning {
+    -fx-background-color: #2E210D;
+    -fx-text-fill: #FCD34D;
+}
+
+.stat-card-green, .stat-card-blue, .stat-card-red, .stat-card-amber {
+    -fx-background-color: linear-gradient(to bottom right, #13261C, #173023);
+}
+
+.activity-row {
+    -fx-background-color: #0F1E16;
+}
+
+.activity-row:hover {
+    -fx-background-color: #193225;
 }
 
 .impact-card {
-    -fx-background-color: #163326;
-    -fx-border-color: #255A40;
+    -fx-background-color: #143322;
+    -fx-border-color: #1E4D34;
 }
 
 .impact-title, .impact-value {
-    -fx-text-fill: #E6F2EC;
+    -fx-text-fill: #F1F5F9;
 }
 
 .impact-desc {
-    -fx-text-fill: #B5D4C4;
+    -fx-text-fill: #CBD5E1;
 }
 
 .impact-pct {
-    -fx-text-fill: #6EE7A8;
+    -fx-text-fill: #4ADE80;
+}
+
+.search-bar, .icon-btn {
+    -fx-background-color: #0F1E16;
+    -fx-border-color: #1E3A2B;
+    -fx-text-fill: #F1F5F9;
 }
 
 .user-pill-box {
-    -fx-background-color: #1D3328;
+    -fx-background-color: #162E22;
+    -fx-border-color: #214533;
 }
 
 .user-chip {
-    -fx-text-fill: #E6F2EC;
+    -fx-text-fill: #F1F5F9;
 }
 
 .role-badge-admin {
-    -fx-background-color: #237D50;
+    -fx-background-color: #16A34A;
     -fx-text-fill: #FFFFFF;
 }
 
 .role-badge-user {
-    -fx-background-color: #254435;
-    -fx-text-fill: #A7F3D0;
+    -fx-background-color: #1E4D34;
+    -fx-text-fill: #DCFCE7;
 }
 
 .clock-label {
-    -fx-background-color: #1D3B2C;
-    -fx-text-fill: #8CE0B3;
+    -fx-background-color: #163324;
+    -fx-text-fill: #86EFAC;
 }
 
-.btn-secondary {
-    -fx-background-color: #1F3D2F;
-    -fx-text-fill: #E6F2EC;
+.btn-secondary, .quick-action-btn-soft {
+    -fx-background-color: #1A3B2A;
+    -fx-text-fill: #E2F8E9;
 }
 
-.btn-secondary:hover {
-    -fx-background-color: #29503E;
+.btn-secondary:hover, .quick-action-btn-soft:hover {
+    -fx-background-color: #224D37;
 }
 
 .btn-outline {
-    -fx-text-fill: #8CE0B3;
-    -fx-border-color: #347556;
+    -fx-background-color: #13261C;
+    -fx-text-fill: #86EFAC;
+    -fx-border-color: #26593E;
 }
 
 .btn-outline:hover {
-    -fx-background-color: #1D3B2C;
+    -fx-background-color: #1B3B2B;
 }
 
 .alert-banner-amber {
-    -fx-background-color: #332611;
-    -fx-border-color: #855A16;
+    -fx-background-color: #2E210D;
+    -fx-border-color: #785012;
     -fx-text-fill: #FCD34D;
 }
 
-.form-field, .combo-box, .date-picker > .text-field {
-    -fx-background-color: #101D17;
-    -fx-border-color: #2C483A;
-    -fx-text-fill: #E6F2EC;
+.form-field, .text-input, .text-field, .password-field, .text-area, .combo-box, .date-picker > .text-field {
+    -fx-background-color: #0F1E16;
+    -fx-border-color: #244534;
+    -fx-text-fill: #F1F5F9;
+    -fx-prompt-text-fill: #64748B;
+}
+
+.text-area .content {
+    -fx-background-color: #0F1E16;
 }
 
 .combo-box .list-cell {
-    -fx-text-fill: #E6F2EC;
-    -fx-background-color: #101D17;
+    -fx-text-fill: #F1F5F9;
+    -fx-background-color: #0F1E16;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: #13261C;
+    -fx-border-color: #244534;
+}
+
+.combo-box-popup .list-view .list-cell:hover {
+    -fx-background-color: #1E4D34;
 }
 
 .table-view {
-    -fx-background-color: #172820;
-    -fx-border-color: #263E32;
+    -fx-background-color: #13261C;
+    -fx-border-color: #1E3A2B;
 }
 
 .table-view .table-row-cell {
-    -fx-background-color: #172820;
-    -fx-border-color: transparent transparent #22372D transparent;
+    -fx-background-color: #13261C;
+    -fx-border-color: transparent transparent #1B3327 transparent;
 }
 
 .table-view .table-row-cell:odd {
-    -fx-background-color: #1B2F25;
+    -fx-background-color: #162B20;
 }
 
 .table-view .table-row-cell:hover {
-    -fx-background-color: #213B2E;
+    -fx-background-color: #1B3829;
 }
 
 .table-view .table-row-cell:selected {
-    -fx-background-color: #23573E;
+    -fx-background-color: #1E4D34;
+}
+
+.table-view .table-cell,
+.table-view .table-cell .label {
+    -fx-text-fill: #F1F5F9;
+}
+
+.dialog-pane {
+    -fx-background-color: #13261C;
+    -fx-border-color: #1E3A2B;
+}
+
+.dialog-pane > .header-panel {
+    -fx-background-color: #112219;
+}
+
+.dialog-pane .label, .dialog-pane .header-panel .label {
+    -fx-text-fill: #F1F5F9;
 }
 
 .date-picker > .arrow-button {
-    -fx-background-color: #1F3D2F;
-    -fx-background-radius: 0 8 8 0;
+    -fx-background-color: #1A3B2A;
+    -fx-background-radius: 0 10 10 0;
 }
 
 .date-picker > .arrow-button > .arrow {
-    -fx-background-color: #8CE0B3;
-}
-
-.scroll-bar:vertical .thumb, .scroll-bar:horizontal .thumb {
-    -fx-background-color: rgba(140, 224, 179, 0.3);
-}
-
-.table-view .table-cell {
-    -fx-text-fill: #E6F2EC;
+    -fx-background-color: #86EFAC;
 }
 
 .chart-title, .axis-label, .chart-legend-item, .chart-pie-label {
-    -fx-text-fill: #E6F2EC;
-    -fx-fill: #E6F2EC;
+    -fx-text-fill: #F1F5F9;
+    -fx-fill: #F1F5F9;
 }
 
 .chart-legend {
@@ -154,5 +220,5 @@
 }
 
 .chart-plot-background {
-    -fx-background-color: #122019;
+    -fx-background-color: #0F1E16;
 }

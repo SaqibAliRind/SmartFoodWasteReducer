@@ -1,0 +1,37 @@
+@startuml
+package "Presentation Layer (JavaFX 21)" {
+  [FXML Views (19 screens)]
+  [UI Controllers (19)]
+  [SceneManager & CSS Themes]
+  [AlertHelper / AnimationHelper / CsvExporter]
+}
+package "Service & Reporting Layer" {
+  [ExpiryChecker]
+  [RecipeSuggestionEngine]
+  [SuggestionEngine]
+  [PDFReportGenerator (iText 5)]
+}
+package "Business & Security Layer" {
+  [UserSession]
+  [UserManager / FoodManager / DonationManager]
+  [WasteManager / RecipeManager / ShoppingListManager]
+  [AnalyticsManager / SettingsManager]
+}
+package "Domain Models" {
+  [User Hierarchy, FoodItem, Donation, WasteRecord, Recipe, ShoppingList, AppSettings]
+}
+package "Data & Diagnostics Layer" {
+  [MongoDBConnection (Driver 5.5.1)]
+  [DatabaseSeeder & HealthChecker]
+  database "MongoDB Atlas (SmartFoodWasteDB)"
+}
+[FXML Views (19 screens)] --> [UI Controllers (19)]
+[UI Controllers (19)] --> [UserSession]
+[UI Controllers (19)] --> [UserManager / FoodManager / DonationManager]
+[UI Controllers (19)] --> [WasteManager / RecipeManager / ShoppingListManager]
+[UI Controllers (19)] --> [AnalyticsManager / SettingsManager]
+[UI Controllers (19)] --> [PDFReportGenerator (iText 5)]
+[UserManager / FoodManager / DonationManager] --> [MongoDBConnection (Driver 5.5.1)]
+[WasteManager / RecipeManager / ShoppingListManager] --> [MongoDBConnection (Driver 5.5.1)]
+[MongoDBConnection (Driver 5.5.1)] --> [MongoDB Atlas (SmartFoodWasteDB)]
+@enduml

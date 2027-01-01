@@ -69,7 +69,7 @@ public class SmartSuggestionsController {
         header.setAlignment(Pos.CENTER_LEFT);
 
         Label nameLabel = new Label(food.getName() + "  (" + food.getCategory() + " • Qty: " + food.getQuantity() + ")");
-        nameLabel.setStyle("-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #164B37;");
+        nameLabel.getStyleClass().add("card-title");
 
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
@@ -118,13 +118,13 @@ public class SmartSuggestionsController {
 
         Label bodyLabel = new Label(suggestionText);
         bodyLabel.setWrapText(true);
-        bodyLabel.setStyle("-fx-font-size: 13px; -fx-text-fill: #2E4439;");
+        bodyLabel.getStyleClass().add("body-text");
 
         card.getChildren().addAll(header, bodyLabel);
 
         if (ideaText != null) {
             Label ideaLabel = new Label("🍳 " + ideaText);
-            ideaLabel.setStyle("-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #237D50;");
+            ideaLabel.getStyleClass().add("suggestion-idea-label");
             card.getChildren().add(ideaLabel);
         }
 

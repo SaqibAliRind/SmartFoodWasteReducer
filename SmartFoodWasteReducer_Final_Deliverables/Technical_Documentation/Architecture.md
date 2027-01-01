@@ -1,0 +1,7 @@
+# Smart Food Waste Reducer — Architecture Overview
+
+- **Presentation Layer (`com.smartfoodwaste.ui.controller`, `src/main/resources/fxml`, `src/main/resources/css`)**: 19 FXML views, 19 controllers, `SceneManager`, Light/Dark CSS themes, `AlertHelper`, `AnimationHelper`, `CsvExporter`, `NotificationHelper`, `FoodIconHelper`, `SvgIconHelper`.
+- **Service & Reporting Layer (`com.smartfoodwaste.service`, `com.smartfoodwaste.report`)**: `ExpiryChecker` (4-tier LocalDate status), `RecipeSuggestionEngine` (weighted scoring), `SuggestionEngine`, `PDFReportGenerator` (iText 5).
+- **Business & RBAC Layer (`com.smartfoodwaste.manager`, `com.smartfoodwaste.main`)**: `UserSession` + `UserManager`, `FoodManager`, `DonationManager`, `WasteManager`, `RecipeManager`, `ShoppingListManager`, `AnalyticsManager`, `SettingsManager`.
+- **Domain Models (`com.smartfoodwaste.model`)**: `User` (`AdminUser`, `RegularUser`, `FoodDonor`), `UserFactory`, `FoodItem`, `Donation`, `WasteRecord`, `Recipe`, `RecipeIngredient`, `RecipeSuggestion`, `ShoppingList`, `ShoppingListItem`, `AppSettings`, `AnalyticsData`, `AnalyticsFilter`, and enums (`Role`, `AccountStatus`, `ExpiryStatus`, `FoodCondition`, `DonationStatus`, `WasteReason`, `DateRangePreset`).
+- **Database & CLI Diagnostics (`com.smartfoodwaste.database`, `com.smartfoodwaste.seed`)**: `MongoDBConnection` (MongoDB Java Sync Driver 5.5.1) and `DatabaseSeeder` / `DatabaseHealthChecker`.

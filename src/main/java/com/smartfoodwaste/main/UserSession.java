@@ -1,52 +1,47 @@
-
 package com.smartfoodwaste.main;
 
+import com.smartfoodwaste.model.Role;
 import com.smartfoodwaste.model.User;
 
 public class UserSession {
 
     private static User currentUser;
 
-    // Set Logged-in User
     public static void setCurrentUser(User user) {
         currentUser = user;
     }
 
-    // Get Logged-in User
     public static User getCurrentUser() {
         return currentUser;
     }
 
-    // Check Login Status
     public static boolean isLoggedIn() {
         return currentUser != null;
     }
 
-    // Check Admin Role
+    public static Role getCurrentRole() {
+        return currentUser != null ? currentUser.getRoleEnum() : null;
+    }
+
     public static boolean isAdmin() {
-
-        if (currentUser == null) {
-            return false;
-        }
-
-        return "Admin".equalsIgnoreCase(
-                currentUser.getRole()
-        );
+        return currentUser != null && currentUser.getRoleEnum() == Role.ADMIN;
     }
 
-    // Check Normal User Role
+    public static boolean isRegularUser() {
+        return currentUser != null && currentUser.getRoleEnum() == Role.REGULAR_USER;
+    }
+
+    public static boolean isFoodDonor() {
+        return currentUser != null && currentUser.getRoleEnum() == Role.FOOD_DONOR;
+    }
+
+    /**
+     * Backward-compatible alias for isRegularUser().
+     */
     public static boolean isNormalUser() {
-
-        if (currentUser == null) {
-            return false;
-        }
-
-        return "User".equalsIgnoreCase(
-                currentUser.getRole()
-        );
+        return isRegularUser();
     }
 
-    // Logout User
     public static void logout() {
         currentUser = null;
     }

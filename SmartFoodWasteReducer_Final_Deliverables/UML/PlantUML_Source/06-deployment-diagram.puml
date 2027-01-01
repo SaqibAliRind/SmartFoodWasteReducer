@@ -1,0 +1,19 @@
+@startuml
+node "User Desktop Machine (Windows 10/11)" {
+  node "Java 21 LTS Runtime (JDK 21)" {
+    artifact "SmartFoodWasteReducer.jar" {
+      component "JavaFX 21.0.5 UI"
+      component "Managers & RBAC Services"
+      component "iText 5.5.13.4 PDF Engine"
+      component "MongoDB Sync Driver 5.5.1"
+    }
+    file ".env (MONGODB_URI, MONGODB_DATABASE)"
+  }
+}
+cloud "MongoDB Atlas Cloud (TLS/SRV)" {
+  database "SmartFoodWasteDB" {
+    collections "Users, FoodItems, Donations, WasteRecords, Recipes, ShoppingLists, UserSettings, counters"
+  }
+}
+"MongoDB Sync Driver 5.5.1" --> "SmartFoodWasteDB" : TLS 1.2+ (mongodb+srv://)
+@enduml

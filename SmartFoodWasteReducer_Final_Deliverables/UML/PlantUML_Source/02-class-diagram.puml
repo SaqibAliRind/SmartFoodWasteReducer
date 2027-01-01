@@ -1,0 +1,144 @@
+@startuml
+skinparam classAttributeIconSize 0
+abstract class User {
+  - id: String
+  - fullName: String
+  - username: String
+  - email: String
+  - phone: String
+  - password: String
+  - role: String
+  - accountStatus: AccountStatus
+  + {abstract} getDashboardView(): String
+  + canManageUsers(): boolean
+  + getRolePermissions(): List<String>
+}
+class AdminUser {
+  + getDashboardView(): String
+  + canManageUsers(): boolean
+}
+class RegularUser {
+  + getDashboardView(): String
+}
+class FoodDonor {
+  + getDashboardView(): String
+}
+User <|-- AdminUser
+User <|-- RegularUser
+User <|-- FoodDonor
+
+class UserFactory {
+  + {static} fromDocument(doc: Document): User
+  + {static} createForRegistration(...): User
+}
+UserFactory ..> User : creates
+
+class UserSession {
+  - {static} currentUser: User
+  + {static} setCurrentUser(u: User): void
+  + {static} getCurrentUser(): User
+  + {static} isAdmin(): boolean
+  + {static} isRegularUser(): boolean
+  + {static} isFoodDonor(): boolean
+  + {static} logout(): void
+}
+UserSession --> User
+
+class FoodItem {
+  - id: String
+  - name: String
+  - category: String
+  - quantity: int
+  - reservedQuantity: int
+  - unit: String
+  - purchaseDate: LocalDate
+  - expiryDate: String
+  - storageLocation: String
+  - foodCondition: FoodCondition
+  - purchasePrice: BigDecimal
+  - ownerUsername: String
+  - status: String
+  + getUnreservedQuantity(): int
+}
+
+class Donation {
+  - donationId: String
+  - foodItemId: String
+  - foodName: String
+  - donorUsername: String
+  - requestedBy: String
+  - donationQuantity: int
+  - pickupLocation: String
+  - status: DonationStatus
+}
+
+class WasteRecord {
+  - wasteId: String
+  - foodItemId: String
+  - ownerUsername: String
+  - wastedQuantity: int
+  - wasteReason: WasteReason
+  - purchasePrice: BigDecimal
+  - estimatedLoss: BigDecimal
+  + {static} calculateEstimatedLoss(price, qty): BigDecimal
+}
+
+class Recipe {
+  - recipeId: String
+  - recipeName: String
+  - category: String
+  - ingredients: List<RecipeIngredient>
+  - instructions: List<String>
+}
+class RecipeIngredient {
+  - ingredientName: String
+  - requiredQuantity: double
+  - unit: String
+}
+Recipe "1" *-- "1..*" RecipeIngredient
+
+class ShoppingList {
+  - listId: String
+  - ownerUsername: String
+  - items: List<ShoppingListItem>
+}
+class ShoppingListItem {
+  - itemId: String
+  - ingredientName: String
+  - quantity: double
+  - unit: String
+  - purchased: boolean
+  - sourceRecipeId: String
+}
+ShoppingList "1" *-- "0..*" ShoppingListItem
+
+class MongoDBConnection {
+  - mongoClient: MongoClient
+  - database: MongoDatabase
+  + getDatabase(): MongoDatabase
+  + closeConnection(): void
+}
+
+class FoodManager
+class DonationManager
+class WasteManager
+class UserManager
+class RecipeManager
+class ShoppingListManager
+class AnalyticsManager
+class SettingsManager
+class PDFReportGenerator
+
+FoodManager --> MongoDBConnection
+DonationManager --> MongoDBConnection
+DonationManager --> FoodManager
+WasteManager --> MongoDBConnection
+WasteManager --> FoodManager
+UserManager --> MongoDBConnection
+RecipeManager --> MongoDBConnection
+ShoppingListManager --> MongoDBConnection
+AnalyticsManager --> FoodManager
+AnalyticsManager --> DonationManager
+AnalyticsManager --> WasteManager
+PDFReportGenerator ..> AnalyticsManager
+@enduml

@@ -103,6 +103,9 @@ public class LoginController {
                     true
             );
 
+        } catch (SecurityException ex) {
+            showError(ex.getMessage());
+            AlertHelper.showWarning("Account Restricted", ex.getMessage());
         } catch (Exception ex) {
             showError("Login failed: " + ex.getMessage());
             AlertHelper.showError("Login Error", "Unable to sign in: " + ex.getMessage());
@@ -216,6 +219,9 @@ public class LoginController {
             } else {
                 AlertHelper.showError("Verification Failed", "No account found matching that username and email.");
             }
+        } catch (SecurityException ex) {
+            showError(ex.getMessage());
+            AlertHelper.showWarning("Account Restricted", ex.getMessage());
         } catch (Exception ex) {
             AlertHelper.showError("Reset Error", ex.getMessage());
         } finally {

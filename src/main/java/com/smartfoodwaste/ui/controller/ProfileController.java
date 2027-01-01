@@ -2,20 +2,29 @@ package com.smartfoodwaste.ui.controller;
 
 import com.smartfoodwaste.main.UserSession;
 import com.smartfoodwaste.manager.UserManager;
+import com.smartfoodwaste.model.Role;
 import com.smartfoodwaste.model.User;
 import com.smartfoodwaste.ui.util.AlertHelper;
 import com.smartfoodwaste.ui.util.FoodIconHelper;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
+import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
+
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 
 public class ProfileController {
 
     @FXML private HBox avatarContainer;
+    @FXML private TextField fullNameField;
     @FXML private Label usernameLabel;
-    @FXML private Label emailLabel;
+    @FXML private TextField emailField;
+    @FXML private TextField phoneField;
     @FXML private Label roleLabel;
+    @FXML private Label accountStatusLabel;
+    @FXML private Label createdAtLabel;
 
     @FXML private PasswordField currentPasswordField;
     @FXML private PasswordField newPasswordField;
@@ -31,12 +40,57 @@ public class ProfileController {
         if (avatarContainer != null) {
             avatarContainer.getChildren().setAll(FoodIconHelper.createUserAvatar(user.getUsername(), 26));
         }
+        fullNameField.setText(user.getFullName());
         usernameLabel.setText(user.getUsername());
-        emailLabel.setText(user.getEmail());
-        boolean admin = UserSession.isAdmin();
-        roleLabel.setText(admin ? "ADMIN" : "USER");
+        emailField.setText(user.getEmail());
+        phoneField.setText(user.getPhone());
+
+        Role role = user.getRoleEnum();
+        roleLabel.setText(role.getDisplayName().toUpperCase());
         roleLabel.getStyleClass().removeAll("role-badge-admin", "role-badge-user");
-        roleLabel.getStyleClass().add(admin ? "role-badge-admin" : "role-badge-user");
+        roleLabel.getStyleClass().add(role == Role.ADMIN ? "role-badge-admin" : "role-badge-user");
+
+        if (accountStatusLabel != null) {
+            accountStatusLabel.setText(user.getAccountStatus().name());
+        }
+        if (createdAtLabel != null) {
+            String createdStr = user.getCreatedAt() != null
+                    ? DateTimeFormatter.ofPattern("yyyy-MM-dd").withZone(ZoneId.systemDefault()).format(user.getCreatedAt())
+                    : "Legacy Account";
+            createdAtLabel.setText("Member since " + createdStr);
+        }
+    }
+
+    @FXML
+    private void handleSaveProfile() {
+        User user = UserSession.getCurrentUser();
+        if (user == null) {
+            return;
+        }
+        String fullName = fullNameField.getText().trim();
+        String email = emailField.getText().trim();
+        String phone = phoneField.getText().trim();
+
+        if (fullName.isEmpty() || email.isEmpty()) {
+            AlertHelper.showWarning("Validation Error", "Full Name and Email are required.");
+            return;
+        }
+
+        UserManager manager = null;
+        try {
+            manager = new UserManager();
+            manager.updateOwnProfile(user.getUsername(), fullName, email, phone);
+            user.setFullName(fullName);
+            user.setEmail(email);
+            user.setPhone(phone);
+            AlertHelper.showInfo("Profile Updated", "Your profile information has been saved.");
+        } catch (Exception ex) {
+            AlertHelper.showError("Profile Error", ex.getMessage());
+        } finally {
+            if (manager != null) {
+                manager.closeConnection();
+            }
+        }
     }
 
     @FXML

@@ -1,0 +1,46 @@
+@startuml
+left to right direction
+actor "Regular User" as RU
+actor "Food Donor" as FD
+actor "Administrator" as AD
+
+rectangle "Smart Food Waste Reducer" {
+  usecase "Register / Login / Reset Password" as UC1
+  usecase "Manage Own Profile & Settings" as UC2
+  usecase "Manage Own Food Inventory (CRUD)" as UC3
+  usecase "Track 4-Tier Expiry & Alerts" as UC4
+  usecase "Browse & Request Donations" as UC5
+  usecase "Record Food Waste & Loss" as UC6
+  usecase "View Smart Recipe Suggestions" as UC7
+  usecase "Manage Personal Shopping List" as UC8
+  usecase "Publish & Manage Own Donations" as UC9
+  usecase "Accept / Reject / Complete Donations" as UC10
+  usecase "View Analytics & Export PDF/CSV" as UC11
+  usecase "Manage All Users & Roles" as UC12
+  usecase "Global Inventory, Donations & Waste" as UC13
+  usecase "Generate Complete Admin PDF Report" as UC14
+}
+
+RU --> UC1
+RU --> UC2
+RU --> UC3
+RU --> UC4
+RU --> UC5
+RU --> UC6
+RU --> UC7
+RU --> UC8
+RU --> UC11
+
+FD --> UC1
+FD --> UC2
+FD --> UC9
+FD --> UC10
+FD --> UC11
+
+AD --> UC1
+AD --> UC2
+AD --> UC11
+AD --> UC12
+AD --> UC13
+AD --> UC14
+@enduml

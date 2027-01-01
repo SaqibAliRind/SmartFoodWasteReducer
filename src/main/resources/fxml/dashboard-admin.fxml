@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.smartfoodwaste.ui.controller.AdminDashboardController"
+      spacing="18">
+
+    <!-- Admin Hero Banner -->
+    <HBox styleClass="hero-banner" alignment="CENTER_LEFT" spacing="20">
+        <VBox spacing="6" HBox.hgrow="ALWAYS">
+            <Label fx:id="heroDateLabel" text="Admin Control Center"
+                   style="-fx-text-fill: #86EFAC; -fx-font-size: 11.5px; -fx-font-weight: bold;"/>
+            <Label fx:id="welcomeTitleLabel" text="Administrator Dashboard" styleClass="hero-title"/>
+            <Label text="Global overview of registered users, food inventory, donations, and system health."
+                   styleClass="hero-subtitle" wrapText="true" minHeight="-Infinity"/>
+            <HBox spacing="10" style="-fx-padding: 6 0 0 0;">
+                <Button text="Manage Users  →" onAction="#handleOpenUsers" styleClass="hero-cta-btn"/>
+                <Button text="↻  Refresh" onAction="#refreshData"
+                        style="-fx-background-color: rgba(255,255,255,0.16); -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-background-radius: 20; -fx-padding: 8 16 8 16; -fx-cursor: hand;"/>
+            </HBox>
+        </VBox>
+        <StackPane fx:id="heroEmblemBox" prefWidth="200" prefHeight="104" maxWidth="210" maxHeight="104"
+                   style="-fx-background-color: rgba(255,255,255,0.10); -fx-background-radius: 18; -fx-border-color: rgba(134,239,172,0.28); -fx-border-radius: 18; -fx-padding: 10 14 10 14;">
+            <VBox alignment="CENTER" spacing="4">
+                <Label text="🛡" style="-fx-font-size: 26px;"/>
+                <Label text="System Administrator" style="-fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-font-size: 12.5px;"/>
+                <Label text="Full RBAC Access" style="-fx-text-fill: #86EFAC; -fx-font-size: 11px;"/>
+            </VBox>
+        </StackPane>
+    </HBox>
+
+    <!-- 7 Global KPI Cards (4x2 Grid) -->
+    <GridPane hgap="14" vgap="14">
+        <columnConstraints>
+            <ColumnConstraints percentWidth="25"/>
+            <ColumnConstraints percentWidth="25"/>
+            <ColumnConstraints percentWidth="25"/>
+            <ColumnConstraints percentWidth="25"/>
+        </columnConstraints>
+
+        <VBox fx:id="cardTotalUsers" styleClass="kpi-card, stat-card-green" spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="0">
+            <Label text="TOTAL REGISTERED USERS" styleClass="stat-card-title"/>
+            <Label fx:id="totalUsersLabel" text="0" styleClass="stat-card-value"/>
+        </VBox>
+
+        <VBox fx:id="cardActiveUsers" styleClass="kpi-card, stat-card-green" spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="0">
+            <Label text="ACTIVE USERS" styleClass="stat-card-title"/>
+            <Label fx:id="activeUsersLabel" text="0" styleClass="stat-card-value" style="-fx-text-fill: #16A34A;"/>
+        </VBox>
+
+        <VBox fx:id="cardInactiveUsers" styleClass="kpi-card, stat-card-red" spacing="6" GridPane.columnIndex="2" GridPane.rowIndex="0">
+            <Label text="INACTIVE / SUSPENDED" styleClass="stat-card-title"/>
+            <Label fx:id="inactiveUsersLabel" text="0" styleClass="stat-card-value" style="-fx-text-fill: #DC2626;"/>
+        </VBox>
+
+        <VBox fx:id="cardRegularUsers" styleClass="kpi-card, stat-card-blue" spacing="6" GridPane.columnIndex="3" GridPane.rowIndex="0">
+            <Label text="REGULAR USERS" styleClass="stat-card-title"/>
+            <Label fx:id="regularUsersLabel" text="0" styleClass="stat-card-value" style="-fx-text-fill: #2563EB;"/>
+        </VBox>
+
+        <VBox fx:id="cardDonors" styleClass="kpi-card, stat-card-amber" spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="1">
+            <Label text="FOOD DONORS" styleClass="stat-card-title"/>
+            <Label fx:id="donorUsersLabel" text="0" styleClass="stat-card-value" style="-fx-text-fill: #F59E0B;"/>
+        </VBox>
+
+        <VBox fx:id="cardFoods" styleClass="kpi-card, stat-card-green" spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="1"
+              onMouseClicked="#handleOpenInventory">
+            <Label text="TOTAL FOOD ITEMS" styleClass="stat-card-title"/>
+            <Label fx:id="totalFoodsLabel" text="0" styleClass="stat-card-value"/>
+        </VBox>
+
+        <VBox fx:id="cardDonations" styleClass="kpi-card, stat-card-blue" spacing="6" GridPane.columnIndex="2" GridPane.rowIndex="1"
+              onMouseClicked="#handleOpenDonationHistory">
+            <Label text="TOTAL DONATIONS" styleClass="stat-card-title"/>
+            <Label fx:id="totalDonationsLabel" text="0" styleClass="stat-card-value" style="-fx-text-fill: #2563EB;"/>
+        </VBox>
+
+        <VBox fx:id="cardExpiring" styleClass="kpi-card, stat-card-amber" spacing="6" GridPane.columnIndex="3" GridPane.rowIndex="1"
+              onMouseClicked="#handleOpenExpiry">
+            <Label text="EXPIRING / EXPIRED" styleClass="stat-card-title"/>
+            <Label fx:id="expiringCountLabel" text="0" styleClass="stat-card-value" style="-fx-text-fill: #F59E0B;"/>
+        </VBox>
+    </GridPane>
+
+    <!-- Phase 5 Global Donation & Waste KPI Strip -->
+    <HBox spacing="12">
+        <VBox styleClass="kpi-card, stat-card-green" spacing="4" HBox.hgrow="ALWAYS">
+            <Label text="ACTIVE DONATIONS" styleClass="stat-card-title"/>
+            <Label fx:id="activeDonationsLabel" text="0" styleClass="stat-card-value"/>
+        </VBox>
+        <VBox styleClass="kpi-card, stat-card-blue" spacing="4" HBox.hgrow="ALWAYS">
+            <Label text="PENDING REQUESTS" styleClass="stat-card-title"/>
+            <Label fx:id="pendingRequestsLabel" text="0" styleClass="stat-card-value" style="-fx-text-fill: #2563EB;"/>
+        </VBox>
+        <VBox styleClass="kpi-card, stat-card-green" spacing="4" HBox.hgrow="ALWAYS">
+            <Label text="COMPLETED DONATIONS" styleClass="stat-card-title"/>
+            <Label fx:id="completedDonationsLabel" text="0" styleClass="stat-card-value" style="-fx-text-fill: #16A34A;"/>
+        </VBox>
+        <VBox styleClass="kpi-card, stat-card-amber" spacing="4" HBox.hgrow="ALWAYS">
+            <Label text="TOTAL FOOD WASTE" styleClass="stat-card-title"/>
+            <Label fx:id="totalWasteQtyLabel" text="0" styleClass="stat-card-value" style="-fx-text-fill: #F59E0B;"/>
+        </VBox>
+        <VBox styleClass="kpi-card, stat-card-red" spacing="4" HBox.hgrow="ALWAYS">
+            <Label text="TOTAL FINANCIAL LOSS" styleClass="stat-card-title"/>
+            <Label fx:id="totalWasteLossLabel" text="\$0.00" styleClass="stat-card-value" style="-fx-text-fill: #DC2626;"/>
+        </VBox>
+    </HBox>
+
+    <!-- Phase 6 Global Recipe & Shopping List Aggregate Strip -->
+    <HBox spacing="12">
+        <VBox styleClass="kpi-card, stat-card-green" spacing="4" HBox.hgrow="ALWAYS">
+            <Label text="TOTAL RECIPES" styleClass="stat-card-title"/>
+            <Label fx:id="totalRecipesLabel" text="0" styleClass="stat-card-value"/>
+        </VBox>
+        <VBox styleClass="kpi-card, stat-card-blue" spacing="4" HBox.hgrow="ALWAYS">
+            <Label text="TOTAL SHOPPING LISTS" styleClass="stat-card-title"/>
+            <Label fx:id="totalShoppingListsLabel" text="0" styleClass="stat-card-value" style="-fx-text-fill: #2563EB;"/>
+        </VBox>
+        <VBox styleClass="kpi-card, stat-card-green" spacing="4" HBox.hgrow="ALWAYS">
+            <Label text="TOTAL SHOPPING ITEMS" styleClass="stat-card-title"/>
+            <Label fx:id="totalShoppingItemsLabel" text="0" styleClass="stat-card-value" style="-fx-text-fill: #16A34A;"/>
+        </VBox>
+        <VBox styleClass="kpi-card, stat-card-green" spacing="4" HBox.hgrow="ALWAYS">
+            <Label text="INVENTORY VALUE" styleClass="stat-card-title"/>
+            <Label fx:id="totalInventoryValueLabel" text="\$0.00" styleClass="stat-card-value"/>
+        </VBox>
+        <VBox styleClass="kpi-card, stat-card-amber" spacing="4" HBox.hgrow="ALWAYS">
+            <Label text="DONATION COMPLETION" styleClass="stat-card-title"/>
+            <Label fx:id="donationCompletionRateLabel" text="0%" styleClass="stat-card-value" style="-fx-text-fill: #F59E0B;"/>
+        </VBox>
+    </HBox>
+
+    <!-- Charts Row -->
+    <HBox spacing="14">
+        <VBox styleClass="card" spacing="8" HBox.hgrow="ALWAYS" prefWidth="420">
+            <Label text="User Role Distribution" styleClass="section-heading"/>
+            <PieChart fx:id="rolePieChart" animated="true" prefHeight="240" legendSide="RIGHT"/>
+        </VBox>
+
+        <VBox styleClass="card" spacing="8" HBox.hgrow="ALWAYS" prefWidth="420">
+            <Label text="Account Status Overview" styleClass="section-heading"/>
+            <BarChart fx:id="statusBarChart" animated="true" legendVisible="false" prefHeight="240">
+                <xAxis>
+                    <CategoryAxis label="Account Status"/>
+                </xAxis>
+                <yAxis>
+                    <NumberAxis label="Users"/>
+                </yAxis>
+            </BarChart>
+        </VBox>
+    </HBox>
+
+    <!-- Recent Registrations & System Activity -->
+    <HBox spacing="14">
+        <VBox styleClass="card" spacing="10" HBox.hgrow="ALWAYS" prefWidth="420">
+            <HBox alignment="CENTER_LEFT">
+                <Label text="Recent User Registrations" styleClass="section-heading"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Manage Users  →" onAction="#handleOpenUsers" styleClass="btn-link"/>
+            </HBox>
+            <VBox fx:id="recentUsersBox" spacing="8"/>
+        </VBox>
+
+        <VBox styleClass="card" spacing="10" HBox.hgrow="ALWAYS" prefWidth="420">
+            <HBox alignment="CENTER_LEFT">
+                <Label text="Recent System Activities" styleClass="section-heading"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="View Inventory  →" onAction="#handleOpenInventory" styleClass="btn-link"/>
+            </HBox>
+            <VBox fx:id="recentActivityBox" spacing="8"/>
+        </VBox>
+    </HBox>
+
+</VBox>

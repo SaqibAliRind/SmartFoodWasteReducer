@@ -1,0 +1,26 @@
+@startuml
+title Food Waste Tracking & Donation Lifecycle Activity
+start
+:User authenticates via UserSession;
+if (Role == FOOD_DONOR?) then (Yes)
+  :Select owned unreserved FoodItem;
+  :Publish Donation (reserve inventory);
+  :Wait for Regular User request;
+  if (Accept Request?) then (Yes)
+    :Mark ACCEPTED;
+    :Complete pickup & deduct inventory;
+  else (Reject/Cancel)
+    :Release reservedQuantity;
+  endif
+else (Regular User / Admin)
+  :Manage own FoodItems & 4-tier Expiry;
+  if (Record Waste?) then (Yes)
+    :Verify unreserved qty >= wastedQty;
+    :Deduct inventory & save WasteRecord;
+  else (Recipes & Shopping)
+    :Score Recipes (exclude EXPIRED/DAMAGED);
+    :Add missing ingredients to ShoppingList;
+  endif
+endif
+stop
+@enduml

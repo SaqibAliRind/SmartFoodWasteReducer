@@ -1,0 +1,29 @@
+@startuml
+title Login, Donation Lifecycle & Waste Recording Sequences
+actor User
+participant "JavaFX Controller" as UI
+participant "Manager Layer" as MGR
+participant "UserSession" as SES
+database "MongoDB Atlas" as DB
+
+== User Login ==
+User -> UI : Enter credentials & click Sign In
+UI -> MGR : UserManager.loginUser(user, pass)
+MGR -> DB : Users.find(username/email)
+DB --> MGR : User Document (hash, salt, role, status)
+MGR -> MGR : Verify PBKDF2WithHmacSHA256 & ACTIVE status
+MGR --> UI : User subclass (AdminUser / RegularUser / FoodDonor)
+UI -> SES : setCurrentUser(user)
+UI -> UI : SceneManager.switchScene(dashboard.fxml)
+
+== Donation Creation & Completion ==
+User -> UI : Publish Donation (foodId, qty, pickup)
+UI -> MGR : DonationManager.createDonation(...)
+MGR -> MGR : FoodManager.reserveForDonation(foodId, owner, qty)
+MGR -> DB : FoodItems.findOneAndUpdate($inc reservedQuantity)
+MGR -> DB : Donations.insertOne(AVAILABLE)
+... Request -> Accept -> Complete ...
+UI -> MGR : DonationManager.completeDonation(donationId)
+MGR -> DB : FoodItems.findOneAndUpdate($inc quantity -qty, reservedQuantity -qty)
+MGR -> DB : Donations.findOneAndUpdate(status = COMPLETED)
+@enduml

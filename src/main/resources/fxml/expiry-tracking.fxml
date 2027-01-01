@@ -16,7 +16,7 @@
       fx:controller="com.smartfoodwaste.ui.controller.ExpiryTrackingController"
       spacing="16">
 
-    <!-- Summary Alert Cards -->
+    <!-- 4-Tier Expiry Summary Cards -->
     <GridPane hgap="14" vgap="14">
         <columnConstraints>
             <ColumnConstraints percentWidth="25"/>
@@ -25,53 +25,54 @@
             <ColumnConstraints percentWidth="25"/>
         </columnConstraints>
 
-        <VBox styleClass="stat-card, stat-card-red" spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="0">
+        <VBox styleClass="kpi-card, stat-card-green" spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="0">
+            <Label text="FRESH (&gt; 7 DAYS)" styleClass="stat-card-title"/>
+            <Label fx:id="freshCountLabel" text="0" styleClass="stat-card-value" style="-fx-text-fill: #16A34A;"/>
+        </VBox>
+
+        <VBox styleClass="kpi-card, stat-card-amber" spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="0">
+            <Label text="EXPIRING SOON (3-7 DAYS)" styleClass="stat-card-title"/>
+            <Label fx:id="soonCountLabel" text="0" styleClass="stat-card-value" style="-fx-text-fill: #EAB308;"/>
+        </VBox>
+
+        <VBox styleClass="kpi-card, stat-card-amber" spacing="4" GridPane.columnIndex="2" GridPane.rowIndex="0">
+            <Label text="URGENT (0-2 DAYS)" styleClass="stat-card-title"/>
+            <Label fx:id="urgentCountLabel" text="0" styleClass="stat-card-value" style="-fx-text-fill: #EA580C;"/>
+        </VBox>
+
+        <VBox styleClass="kpi-card, stat-card-red" spacing="4" GridPane.columnIndex="3" GridPane.rowIndex="0">
             <Label text="EXPIRED" styleClass="stat-card-title"/>
             <Label fx:id="expiredCountLabel" text="0" styleClass="stat-card-value" style="-fx-text-fill: #DC2626;"/>
-        </VBox>
-
-        <VBox styleClass="stat-card, stat-card-amber" spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="0">
-            <Label text="EXPIRES TODAY" styleClass="stat-card-title"/>
-            <Label fx:id="todayCountLabel" text="0" styleClass="stat-card-value" style="-fx-text-fill: #D97706;"/>
-        </VBox>
-
-        <VBox styleClass="stat-card, stat-card-amber" spacing="4" GridPane.columnIndex="2" GridPane.rowIndex="0">
-            <Label text="EXPIRING WITHIN 7 DAYS" styleClass="stat-card-title"/>
-            <Label fx:id="within7DaysLabel" text="0" styleClass="stat-card-value" style="-fx-text-fill: #D97706;"/>
-        </VBox>
-
-        <VBox styleClass="stat-card, stat-card-blue" spacing="4" GridPane.columnIndex="3" GridPane.rowIndex="0">
-            <Label text="LOW STOCK (≤ 5)" styleClass="stat-card-title"/>
-            <Label fx:id="lowStockCountLabel" text="0" styleClass="stat-card-value" style="-fx-text-fill: #2563EB;"/>
         </VBox>
     </GridPane>
 
     <!-- Filter Toolbar -->
     <HBox styleClass="card" spacing="12" alignment="CENTER_LEFT">
-        <Label text="Filter:" styleClass="form-label"/>
+        <Label text="Filter by Status:" styleClass="form-label"/>
         <ComboBox fx:id="filterCombo" prefWidth="210"/>
         <Region HBox.hgrow="ALWAYS"/>
-        <Button text="Refresh" onAction="#loadExpiryData" styleClass="btn-primary"/>
+        <Label text="Note: Expiry tracking assists inventory monitoring and does not replace food safety checks."
+               styleClass="page-subtitle"/>
+        <Button text="↻ Refresh" onAction="#loadExpiryData" styleClass="btn-primary"/>
     </HBox>
 
     <!-- Expiry Table -->
     <VBox styleClass="card" spacing="10" VBox.vgrow="ALWAYS">
-        <Label text="Expiry &amp; Stock Status" styleClass="section-heading"/>
+        <Label text="Expiry &amp; Storage Monitoring" styleClass="section-heading"/>
         <TableView fx:id="expiryTable" VBox.vgrow="ALWAYS" prefHeight="400">
             <columnResizePolicy>
                 <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
             </columnResizePolicy>
             <columns>
-                <TableColumn fx:id="colName" text="Food Name" prefWidth="190"/>
-                <TableColumn fx:id="colCategory" text="Category" prefWidth="130"/>
-                <TableColumn fx:id="colQuantity" text="Quantity" prefWidth="90"/>
-                <TableColumn fx:id="colExpiryDate" text="Expiry Date" prefWidth="125"/>
-                <TableColumn fx:id="colDaysLeft" text="Days Left" prefWidth="100"/>
-                <TableColumn fx:id="colExpiryStatus" text="Expiry Status" prefWidth="150"/>
-                <TableColumn fx:id="colStockAlert" text="Stock Alert" prefWidth="130"/>
+                <TableColumn fx:id="colName" text="Food Name" prefWidth="175"/>
+                <TableColumn fx:id="colQtyUnit" text="Quantity" prefWidth="115"/>
+                <TableColumn fx:id="colStorage" text="Storage Location" prefWidth="125"/>
+                <TableColumn fx:id="colExpiryDate" text="Expiry Date" prefWidth="115"/>
+                <TableColumn fx:id="colDaysLeft" text="Days Remaining" prefWidth="110"/>
+                <TableColumn fx:id="colExpiryStatus" text="Expiry Status" prefWidth="135"/>
             </columns>
             <placeholder>
-                <Label text="No food items match the selected filter."/>
+                <Label text="No food items match the selected expiry filter."/>
             </placeholder>
         </TableView>
     </VBox>

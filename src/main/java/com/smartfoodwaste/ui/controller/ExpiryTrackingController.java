@@ -1,11 +1,13 @@
 package com.smartfoodwaste.ui.controller;
 
+import com.smartfoodwaste.main.UserSession;
 import com.smartfoodwaste.manager.FoodManager;
+import com.smartfoodwaste.model.ExpiryStatus;
 import com.smartfoodwaste.model.FoodItem;
+import com.smartfoodwaste.service.ExpiryChecker;
 import com.smartfoodwaste.ui.util.AlertHelper;
 import com.smartfoodwaste.ui.util.AnimationHelper;
 import com.smartfoodwaste.ui.util.FoodIconHelper;
-import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleLongProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -19,8 +21,7 @@ import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 
-import java.time.LocalDate;
-import java.time.temporal.ChronoUnit;
+import java.util.Comparator;
 import java.util.List;
 
 public class ExpiryTrackingController {
@@ -28,45 +29,50 @@ public class ExpiryTrackingController {
     public record ExpiryRow(
             String name,
             String category,
-            int quantity,
+            String icon,
+            String qtyUnit,
+            String storageLocation,
             String expiryDate,
             long daysLeft,
-            String expiryStatus,
-            String stockAlert
+            ExpiryStatus status,
+            String statusLabel
     ) {}
 
+    @FXML private Label freshCountLabel;
+    @FXML private Label soonCountLabel;
+    @FXML private Label urgentCountLabel;
     @FXML private Label expiredCountLabel;
-    @FXML private Label todayCountLabel;
-    @FXML private Label within7DaysLabel;
-    @FXML private Label lowStockCountLabel;
     @FXML private ComboBox<String> filterCombo;
 
     @FXML private TableView<ExpiryRow> expiryTable;
     @FXML private TableColumn<ExpiryRow, String> colName;
-    @FXML private TableColumn<ExpiryRow, String> colCategory;
-    @FXML private TableColumn<ExpiryRow, Number> colQuantity;
+    @FXML private TableColumn<ExpiryRow, String> colQtyUnit;
+    @FXML private TableColumn<ExpiryRow, String> colStorage;
     @FXML private TableColumn<ExpiryRow, String> colExpiryDate;
     @FXML private TableColumn<ExpiryRow, Number> colDaysLeft;
     @FXML private TableColumn<ExpiryRow, String> colExpiryStatus;
-    @FXML private TableColumn<ExpiryRow, String> colStockAlert;
 
     private final ObservableList<ExpiryRow> masterRows = FXCollections.observableArrayList();
     private FilteredList<ExpiryRow> filteredRows;
 
     @FXML
     public void initialize() {
+        if (!UserSession.isLoggedIn() || UserSession.isFoodDonor()) {
+            AlertHelper.showError("Access Denied", "Food Donors cannot access Expiry Tracking.");
+            return;
+        }
+
         filterCombo.setItems(FXCollections.observableArrayList(
-                "All Items", "Expired", "Expires Today", "Expiring Within 7 Days", "Low Stock (≤ 5)", "Safe to Use"
+                "All Items", "Expired", "Urgent", "Expiring Soon", "Fresh"
         ));
         filterCombo.setValue("All Items");
 
         colName.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().name()));
-        colCategory.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().category()));
-        colQuantity.setCellValueFactory(c -> new SimpleIntegerProperty(c.getValue().quantity()));
+        colQtyUnit.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().qtyUnit()));
+        colStorage.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().storageLocation()));
         colExpiryDate.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().expiryDate()));
         colDaysLeft.setCellValueFactory(c -> new SimpleLongProperty(c.getValue().daysLeft()));
-        colExpiryStatus.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().expiryStatus()));
-        colStockAlert.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().stockAlert()));
+        colExpiryStatus.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().statusLabel()));
 
         colName.setCellFactory(col -> new TableCell<>() {
             @Override
@@ -78,7 +84,7 @@ public class ExpiryTrackingController {
                     return;
                 }
                 ExpiryRow row = getTableRow().getItem();
-                setGraphic(FoodIconHelper.createFoodNameCell(name, row.category()));
+                setGraphic(FoodIconHelper.createFoodNameCell(name, row.category(), row.icon()));
                 setText(null);
             }
         });
@@ -87,41 +93,22 @@ public class ExpiryTrackingController {
             private final Label badge = new Label();
 
             @Override
-            protected void updateItem(String status, boolean empty) {
-                super.updateItem(status, empty);
-                if (empty || status == null) {
+            protected void updateItem(String label, boolean empty) {
+                super.updateItem(label, empty);
+                if (empty || label == null || getTableRow() == null || getTableRow().getItem() == null) {
                     setGraphic(null);
                     setText(null);
                     return;
                 }
-                badge.setText(status);
-                badge.getStyleClass().removeAll("pill-expired", "pill-soon", "pill-safe");
-                if ("EXPIRED!".equals(status)) {
-                    badge.getStyleClass().add("pill-expired");
-                } else if ("Expires Today!".equals(status) || "Expires Soon!".equals(status)) {
-                    badge.getStyleClass().add("pill-soon");
-                } else {
-                    badge.getStyleClass().add("pill-safe");
+                ExpiryStatus st = getTableRow().getItem().status();
+                badge.setText(label);
+                badge.getStyleClass().removeAll("pill-available", "pill-soon", "pill-urgent", "pill-expired");
+                switch (st) {
+                    case FRESH -> badge.getStyleClass().add("pill-available");
+                    case EXPIRING_SOON -> badge.getStyleClass().add("pill-soon");
+                    case URGENT -> badge.getStyleClass().add("pill-urgent");
+                    case EXPIRED -> badge.getStyleClass().add("pill-expired");
                 }
-                setGraphic(badge);
-                setText(null);
-            }
-        });
-
-        colStockAlert.setCellFactory(col -> new TableCell<>() {
-            private final Label badge = new Label();
-
-            @Override
-            protected void updateItem(String alert, boolean empty) {
-                super.updateItem(alert, empty);
-                if (empty || alert == null) {
-                    setGraphic(null);
-                    setText(null);
-                    return;
-                }
-                badge.setText(alert);
-                badge.getStyleClass().removeAll("pill-soon", "pill-safe");
-                badge.getStyleClass().add("Low Stock".equals(alert) ? "pill-soon" : "pill-safe");
                 setGraphic(badge);
                 setText(null);
             }
@@ -140,56 +127,48 @@ public class ExpiryTrackingController {
     @FXML
     public void loadExpiryData() {
         masterRows.clear();
+        int fresh = 0;
+        int soon = 0;
+        int urgent = 0;
         int expired = 0;
-        int todayCount = 0;
-        int within7Days = 0;
-        int lowStock = 0;
 
         FoodManager manager = null;
         try {
             manager = new FoodManager();
             List<FoodItem> list = manager.getAllFood();
-            LocalDate today = LocalDate.now();
 
             for (FoodItem food : list) {
-                LocalDate expiry = LocalDate.parse(food.getExpiryDate());
-                long daysLeft = ChronoUnit.DAYS.between(today, expiry);
+                long daysLeft = ExpiryChecker.getDaysRemaining(food);
+                ExpiryStatus status = ExpiryChecker.getExpiryStatus(food);
+                String label = ExpiryChecker.getExpiryLabel(food);
 
-                String expiryStatus;
-                if (daysLeft < 0) {
-                    expiryStatus = "EXPIRED!";
-                    expired++;
-                } else if (daysLeft == 0) {
-                    expiryStatus = "Expires Today!";
-                    todayCount++;
-                    within7Days++;
-                } else if (daysLeft <= 7) {
-                    expiryStatus = "Expires Soon!";
-                    within7Days++;
-                } else {
-                    expiryStatus = "Safe to Use";
-                }
-
-                String stockAlert = food.getQuantity() <= 5 ? "Low Stock" : "Normal";
-                if (food.getQuantity() <= 5) {
-                    lowStock++;
+                switch (status) {
+                    case FRESH -> fresh++;
+                    case EXPIRING_SOON -> soon++;
+                    case URGENT -> urgent++;
+                    case EXPIRED -> expired++;
                 }
 
                 masterRows.add(new ExpiryRow(
                         food.getName(),
                         food.getCategory(),
-                        food.getQuantity(),
+                        food.getIcon(),
+                        food.getQuantity() + " " + food.getUnit(),
+                        food.getStorageLocation(),
                         food.getExpiryDate(),
                         daysLeft,
-                        expiryStatus,
-                        stockAlert
+                        status,
+                        label
                 ));
             }
 
-            expiredCountLabel.setText(String.valueOf(expired));
-            todayCountLabel.setText(String.valueOf(todayCount));
-            within7DaysLabel.setText(String.valueOf(within7Days));
-            lowStockCountLabel.setText(String.valueOf(lowStock));
+            masterRows.sort(Comparator.comparingLong(ExpiryRow::daysLeft));
+
+            AnimationHelper.playCountUp(freshCountLabel, fresh, "");
+            AnimationHelper.playCountUp(soonCountLabel, soon, "");
+            AnimationHelper.playCountUp(urgentCountLabel, urgent, "");
+            AnimationHelper.playCountUp(expiredCountLabel, expired, "");
+
             applyFilter();
             AnimationHelper.playEntrance(expiryTable);
 
@@ -208,14 +187,7 @@ public class ExpiryTrackingController {
             if (selected == null || "All Items".equals(selected)) {
                 return true;
             }
-            return switch (selected) {
-                case "Expired" -> row.daysLeft() < 0;
-                case "Expires Today" -> row.daysLeft() == 0;
-                case "Expiring Within 7 Days" -> row.daysLeft() >= 0 && row.daysLeft() <= 7;
-                case "Low Stock (≤ 5)" -> row.quantity() <= 5;
-                case "Safe to Use" -> row.daysLeft() > 7;
-                default -> true;
-            };
+            return row.status().getDisplayName().equalsIgnoreCase(selected);
         });
     }
 }

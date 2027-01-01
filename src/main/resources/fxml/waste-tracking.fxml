@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="16" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.smartfoodwaste.ui.controller.WasteTrackingController">
+    <padding><Insets top="4" right="4" bottom="4" left="4"/></padding>
+
+    <!-- KPI SUMMARY CARDS -->
+    <HBox spacing="14">
+        <VBox styleClass="kpi-card" HBox.hgrow="ALWAYS">
+            <Label text="WASTE RECORDS" styleClass="kpi-title"/>
+            <Label fx:id="totalRecordsLabel" text="0" styleClass="kpi-value"/>
+        </VBox>
+        <VBox styleClass="kpi-card" HBox.hgrow="ALWAYS">
+            <Label text="TOTAL WASTED QTY" styleClass="kpi-title"/>
+            <Label fx:id="totalWastedQtyLabel" text="0" styleClass="kpi-value"/>
+        </VBox>
+        <VBox styleClass="kpi-card" HBox.hgrow="ALWAYS">
+            <Label text="ESTIMATED FINANCIAL LOSS" styleClass="kpi-title"/>
+            <Label fx:id="totalLossLabel" text="\$0.00" styleClass="kpi-value"/>
+        </VBox>
+        <VBox styleClass="kpi-card" HBox.hgrow="ALWAYS">
+            <Label text="TOP WASTE REASON" styleClass="kpi-title"/>
+            <Label fx:id="topReasonLabel" text="-" styleClass="kpi-value"/>
+        </VBox>
+    </HBox>
+
+    <!-- RECORD WASTE FORM -->
+    <VBox fx:id="recordWasteCard" spacing="12" styleClass="card-panel">
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <VBox spacing="2">
+                <Label text="Record Food Waste" styleClass="card-title"/>
+                <Label text="Log spoiled or expired unreserved food items and automatically update inventory." styleClass="card-subtitle"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lossPreviewLabel" text="Estimated Loss: \$0.00" styleClass="badge-warning"/>
+        </HBox>
+
+        <GridPane hgap="12" vgap="10">
+            <columnConstraints>
+                <ColumnConstraints hgrow="ALWAYS" minWidth="200"/>
+                <ColumnConstraints hgrow="ALWAYS" minWidth="150"/>
+                <ColumnConstraints hgrow="ALWAYS" minWidth="160"/>
+                <ColumnConstraints hgrow="ALWAYS" minWidth="200"/>
+            </columnConstraints>
+
+            <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                <Label text="Food Item *" styleClass="field-label"/>
+                <ComboBox fx:id="foodItemCombo" maxWidth="Infinity" promptText="Select owned item..."/>
+            </VBox>
+
+            <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                <Label text="Wasted Quantity *" styleClass="field-label"/>
+                <TextField fx:id="wastedQtyField" promptText="e.g. 2" styleClass="text-input"/>
+            </VBox>
+
+            <VBox spacing="4" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                <Label text="Waste Reason *" styleClass="field-label"/>
+                <ComboBox fx:id="reasonCombo" maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox spacing="4" GridPane.columnIndex="3" GridPane.rowIndex="0">
+                <Label text="Notes" styleClass="field-label"/>
+                <TextField fx:id="notesField" promptText="Optional cause or observation" styleClass="text-input"/>
+            </VBox>
+        </GridPane>
+
+        <HBox spacing="10">
+            <Button text="Record Waste &amp; Deduct Stock" onAction="#handleRecordWaste" styleClass="btn-danger"/>
+            <Button text="Refresh" onAction="#handleRefresh" styleClass="btn-secondary"/>
+        </HBox>
+    </VBox>
+
+    <!-- WASTE HISTORY TABLE -->
+    <VBox spacing="12" styleClass="card-panel" VBox.vgrow="ALWAYS">
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <VBox spacing="2">
+                <Label text="Waste History" styleClass="card-title"/>
+                <Label text="Audit trail of recorded food waste and financial impact." styleClass="card-subtitle"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <ComboBox fx:id="userFilterCombo" prefWidth="150" promptText="Filter User"/>
+            <ComboBox fx:id="reasonFilterCombo" prefWidth="150" promptText="Filter Reason"/>
+        </HBox>
+
+        <TableView fx:id="wasteTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colWasteId" text="Waste ID" prefWidth="95"/>
+                <TableColumn fx:id="colFoodName" text="Food Item" prefWidth="145"/>
+                <TableColumn fx:id="colQty" text="Qty" prefWidth="65"/>
+                <TableColumn fx:id="colUnit" text="Unit" prefWidth="70"/>
+                <TableColumn fx:id="colReason" text="Reason" prefWidth="120"/>
+                <TableColumn fx:id="colLoss" text="Est. Loss" prefWidth="95"/>
+                <TableColumn fx:id="colOwner" text="Owner" prefWidth="110"/>
+                <TableColumn fx:id="colDate" text="Recorded At" prefWidth="145"/>
+                <TableColumn fx:id="colNotes" text="Notes" prefWidth="180"/>
+            </columns>
+        </TableView>
+    </VBox>
+</VBox>
